@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كوموندات أوريفلام</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a9e3d1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أوريفلام">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--mint:#a9e3d1;--mint2:#e2f5ee;--deep:#10453a;--bg:#f3f6f4;--ink:#16241f;--soft:#5f6e68;--line:#e1e8e4;--kraft:#a87542;--kraft2:#f5e9db;--paper:#fff;--red:#a51c2b;--red2:#fbe9ea}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans Arabic","SF Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600}
+b{font-weight:600}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation;padding:0}
+button:disabled{opacity:.45}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+[hidden]{display:none!important}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(120px + env(safe-area-inset-bottom))}
+/* الشريط الأخضر ديال الكارطونة، بالخياطة ديالو */
+.tape{position:relative;background:var(--mint);margin:0 calc(50% - 50vw);padding:max(8px,env(safe-area-inset-top)) max(16px,calc(50vw - 264px)) 0}
+.tape::after,.stitch{content:"";display:block;height:7px;margin:0 calc(-1 * max(16px,calc(50vw - 264px)));background:repeating-linear-gradient(90deg,var(--deep) 0 9px,#0000 9px 15px) 0 0/100% 2px no-repeat,repeating-linear-gradient(90deg,var(--deep) 0 9px,#0000 9px 15px) 7px 100%/100% 2px no-repeat;opacity:.55}
+.tape::after{padding-bottom:0;margin-top:18px;margin-bottom:0;transform:translateY(-8px)}
+header{display:flex;align-items:center;gap:8px;min-height:52px;color:var(--deep)}
+header h1{font-size:19px;flex:1}
+header button{display:grid;place-items:center}
+.pill{font-size:13px;font-weight:500;padding:0 12px;min-height:32px!important;border-radius:16px;background:#ffffff80;color:var(--deep)}
+.pill.bad{background:var(--red);color:#fff}
+.ic{width:44px}
+.hero{padding:10px 0 4px;color:var(--deep)}
+.hero p{font-size:16px;font-weight:500}
+.hero strong{display:block;font-size:50px;line-height:1.25;font-weight:700}
+.hero small{font-size:18px;font-weight:500;margin-inline-start:8px}
+.bar{height:8px;border-radius:4px;background:#ffffff90;overflow:hidden;margin:8px 0 6px}.bar i{display:block;height:100%;background:var(--deep);border-radius:4px}
+.mon{display:flex;align-items:center;gap:10px}.mon p{min-width:150px;text-align:center}.mon button{width:44px;display:grid;place-items:center;border-radius:12px;background:#ffffff70}
+.hero .cap{font-size:14px;font-weight:400}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.stats div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stats button{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:start}.stats em{display:block;font-style:normal;font-size:13px;font-weight:500;color:var(--deep);text-decoration:underline;margin-top:2px}
+.stats span{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}.stats b{font-size:21px}
+.stats .late{background:var(--red2);border-color:#f0cdd0;color:var(--red)}.stats .late span{color:var(--red)}
+.hint{color:var(--soft);font-size:14px;margin:12px 2px}.hint button{color:var(--deep);font-weight:600;text-decoration:underline;min-height:32px;padding:0 4px}
+.sec{font-size:17px;margin:22px 2px 10px}.sec.red{color:var(--red)}
+.g{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px #10453a0d}
+.gh{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px 14px;min-height:72px}
+.cal{width:48px;height:48px;border-radius:12px;background:var(--mint2);color:var(--deep);display:grid;place-content:center;text-align:center;line-height:1.1;flex:none;font-size:12px}
+.cal b{font-size:19px;font-weight:700}
+.late .cal{background:var(--red2);color:var(--red)}
+.gt{flex:1}.gt b{display:block;font-size:17px}.gt small{display:block;font-size:13.5px;color:var(--soft)}
+.ga{text-align:end}.ga b{font-size:20px;display:block;line-height:1.3}.ga small{font-size:13px;color:var(--soft)}
+.gh>svg{color:var(--soft);transition:transform .15s}.gh[aria-expanded=true]>svg{transform:rotate(180deg)}
+.g .bar{margin:0 14px 12px;height:6px;background:var(--line)}
+.tip{display:flex;align-items:center;gap:8px;background:var(--kraft2);color:#6d4719;font-size:14px;padding:9px 14px}
+/* التشيك ديال لائحة الليفري */
+.up{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border-radius:16px;background:var(--deep);color:#fff;font-size:17px;font-weight:600;cursor:pointer;margin:16px 0 10px;position:relative}
+.up input{position:absolute;opacity:0;width:1px;height:1px}.up:focus-within{outline:2px solid var(--deep);outline-offset:2px}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:6px}.find input{height:50px;border:1.5px solid #cfdad4;border-radius:13px;padding:0 13px;background:#fff}
+.res{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:12px 14px;border-top:1px solid var(--line);min-height:74px}
+.res .mid small{color:var(--ink);font-size:14.5px}.res .mid small+small,.res .nm{color:var(--soft)}
+.res.today .box{background:#ffe9b8;color:#7a5200}.res.today .say{color:#7a5200}.res.late .box{background:var(--red2);color:var(--red)}.res.late .say{color:var(--red)}.res.paid .say{color:var(--deep)}.res .say{font-weight:600}
+.res.none .box{background:#e9eeeb;color:var(--soft)}
+/* إضافات */
+.old{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--red);background:var(--red2);border-radius:8px;padding:0 8px}
+.memo{display:block;font-size:13.5px;color:#7a5022;overflow-wrap:anywhere}
+.hero .rem{margin-top:10px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--deep);color:#fff;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.cash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cash label{text-align:center}.cash label input{padding:0 4px;text-align:center}
+textarea{width:100%;min-height:210px;border:1.5px solid #cfdad4;border-radius:12px;padding:12px;font:inherit;line-height:1.6;resize:vertical;color:var(--ink);background:#fff}
+.lv{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}.lv .mid{flex:1}.lv .btn{min-height:42px;padding:0 12px;font-size:14px}
+nav button{position:relative}nav .dot{position:absolute;top:3px;inset-inline-end:18%;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;line-height:20px;padding:0 5px}
+/* ديجا كاينة */
+.dup{background:var(--paper);border:1.5px solid var(--kraft);border-radius:18px;padding:12px 14px;margin:12px 0;display:grid;gap:10px}
+.dup h3,.dupT{color:#7a5022;display:flex;align-items:center;gap:8px;font-size:16px}
+.dup .res,.sum1 .res{border:0;padding:0;min-height:0}
+.facts{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.facts p{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}.facts p:first-child{border:0}.facts span{color:var(--soft);flex:none}.facts b{text-align:end}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;text-align:start;border-top:1px solid var(--line)}.opt:first-child{border:0}.opt span:last-of-type{flex:1}.opt small{display:block;color:var(--soft);font-size:13.5px}.opt b{font-weight:500}
+.sw{width:50px;height:30px;border-radius:15px;background:#cbd6d0;position:relative;flex:none;transition:background .15s}.sw::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}.sw.on{background:var(--deep)}.sw.on::after{transform:translateX(-20px)}
+#lock{position:fixed;inset:0;z-index:50;background:var(--mint);color:var(--deep);display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
+#lock svg.f{width:76px;height:76px;stroke-width:1.3}#lock h2{font-size:22px}#lock .btn{min-width:240px}#lock form{display:grid;gap:10px;width:240px}#lock input{height:50px;border:0;border-radius:13px;text-align:center;font-size:20px;letter-spacing:4px;width:100%;background:#fff}
+/* السطر: كيتجر باش يبانو البوطونات */
+.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-top:1px solid var(--line);overscroll-behavior-x:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.row::-webkit-scrollbar{display:none}
+.open{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;gap:12px;text-align:start;min-height:68px;padding:9px 14px}
+.box{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--kraft2);color:var(--kraft);flex:none}
+.paid .box{background:var(--deep);color:#fff}.part .box{background:var(--mint);color:var(--deep)}.back .box{background:var(--red2);color:var(--red)}
+.mid{flex:1}.mid b{display:block;font-size:16.5px}
+.mid small{display:block;font-size:14px;line-height:1.4;color:var(--soft);overflow-wrap:anywhere}
+.mid small.red{color:var(--red);white-space:normal}
+.amt{text-align:end;flex:none}.amt b{display:block;font-size:17px;line-height:1.35}
+.tag{display:inline-block;font-size:12.5px;font-weight:500;padding:1px 9px;border-radius:9px;background:var(--kraft2);color:#7a5022;white-space:nowrap}
+.paid .tag{background:var(--mint2);color:var(--deep)}.part .tag{background:var(--mint);color:var(--deep)}.back .tag{background:var(--red2);color:var(--red)}
+.back .amt b{text-decoration:line-through;color:var(--soft)}
+.grip{width:14px;color:#a9b7b0;margin-inline-end:-6px}
+.side{flex:none;display:flex;scroll-snap-align:end}
+.side button{width:92px;display:grid;place-content:center;justify-items:center;gap:3px;font-size:14px;font-weight:600;background:var(--mint);color:var(--deep)}
+.side .ok{background:var(--deep);color:#fff}.side .no{background:var(--red2);color:var(--red);width:120px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.acts .go{grid-column:1/-1}
+.btn{border-radius:13px;padding:0 14px;min-height:48px;background:var(--mint2);color:var(--deep);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.go{background:var(--deep);color:#fff}.btn.grey{background:#eef2f0;color:var(--ink)}
+.empty{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:34px 20px;text-align:center;color:var(--soft);display:grid;justify-items:center;gap:6px;margin-top:14px}.empty h2{color:var(--ink);font-size:18px}
+.empty .box{width:60px;height:60px;border-radius:18px;margin-bottom:6px}.empty .box svg{width:30px;height:30px}
+#q{width:100%;height:50px;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:0 16px;margin:16px 0 14px}
+nav{position:fixed;inset:auto 0 0;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav>div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:6px;padding:8px 10px}
+nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:500;color:var(--soft);min-height:52px;border-radius:14px}
+nav [aria-current=page]{color:var(--deep);background:var(--mint2);font-weight:600}
+nav .add{background:var(--deep);color:#fff;font-weight:600}
+.sheet{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.sheet .wrap{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.modal{position:fixed;inset:0;z-index:20;background:#0d2a2380;display:grid;align-items:end;overflow-y:auto}
+.modal form{background:var(--paper);width:100%;max-width:560px;margin:auto auto 0;border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
+.modal h2{font-size:20px}
+label{font-size:14px;font-weight:500;color:var(--soft);display:block}
+label input{display:block;width:100%;height:50px;margin-top:5px;border:1.5px solid #cfdad4;border-radius:12px;padding:0 13px;background:#fff;color:var(--ink);font-size:17px;font-weight:500;-webkit-appearance:none}
+label input:focus{border-color:var(--deep);outline:0}
+input.ltr{direction:ltr;text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;gap:8px}.btns .btn{flex:1}
+.err{color:var(--red);font-size:14px;font-weight:500}.err:empty{display:none}
+.link svg{vertical-align:middle}.link{color:var(--deep);font-size:15px;font-weight:500}.link.red{color:var(--red)}
+.photo{display:block;width:100%;height:210px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:14px;cursor:zoom-in}
+.photo.big{height:auto;cursor:zoom-out}
+.step{display:flex;align-items:center;gap:10px;font-size:17px;margin:20px 0 10px}
+.step i{width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font-style:normal;font-size:15px;display:grid;place-items:center;flex:none}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick>*{display:grid;justify-items:center;align-content:center;gap:3px;min-height:118px;border-radius:18px;background:var(--deep);color:#fff;font-size:17px;cursor:pointer;font-weight:600}
+.pick label{background:var(--mint);color:var(--deep)}
+.pick small{font-size:13.5px;font-weight:400}
+.pick svg{width:30px;height:30px;margin-bottom:4px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label:focus-within{outline:2px solid var(--deep);outline-offset:2px}
+.strip{display:block;width:92px;height:15px;object-fit:cover;object-position:0 42%;opacity:.7;margin-top:3px;filter:invert(1) grayscale(1) contrast(1.5)}
+#drafts .row:first-child{border:0}
+.rej{background:var(--red2);border:1px solid #f0cdd0;border-radius:18px;padding:12px;margin:12px 0;display:flex;gap:12px;align-items:center}
+.rej img{width:58px;height:76px;object-fit:cover;border-radius:10px;flex:none}
+.rej div{flex:1}.rej h3{font-size:16px;color:var(--red)}.rej p{font-size:14px}
+.rej button{color:var(--red);font-weight:600;margin-inline-end:18px;min-height:40px}.rej .x{color:var(--soft);font-weight:400}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chips button{border:1.5px solid var(--line);border-radius:12px;background:var(--paper);font-size:15px;font-weight:500;white-space:nowrap}
+.chips [aria-pressed=true]{background:var(--mint);border-color:var(--deep);color:var(--deep);font-weight:600}
+#dueBox{display:grid;gap:12px}#dueBox .step{margin-bottom:0}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--mint2);border-radius:14px;padding:10px 16px;color:var(--deep)}.tot b{font-size:26px;font-weight:700}
+#cam{background:#000;color:#fff;display:flex;flex-direction:column;overflow:hidden}
+#cam .v{position:relative;flex:1;min-height:0}
+#cam video{width:100%;height:100%;object-fit:contain;display:block}
+#cam .v::after{content:"";position:absolute;inset:7% 8%;border:2px solid var(--mint);border-radius:18px;pointer-events:none}
+#msg{position:absolute;inset:auto 16px 16px;text-align:center;font-weight:500;background:#000b;border-radius:12px;padding:11px;z-index:1}
+#msg.good{background:var(--mint);color:var(--deep)}#msg.warn{background:var(--red)}
+#cam .b{padding:12px 18px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
+#cam .b p{flex:1;font-size:14px;color:#ccc}#cam .b b{display:block;font-size:21px;color:#fff;text-align:start}
+#cam .btn{background:var(--mint)}#torch[aria-pressed=true]{background:#ffd76a}
+#toast{position:fixed;inset:auto 16px calc(86px + env(safe-area-inset-bottom));z-index:30;max-width:528px;margin:auto;background:var(--ink);color:#fff;border-radius:14px;padding:4px 16px;display:flex;align-items:center;gap:12px;min-height:50px;font-size:15px}
+#toast span{flex:1}#toast button{color:var(--mint);font-weight:600;padding:0 6px}
+.payl{max-height:32vh;overflow-y:auto;border:1.5px solid var(--line);border-radius:14px}
+.payl label{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 12px;border-bottom:1px solid var(--line);color:var(--ink);font-size:16px}
+.payl label:last-child{border:0}.payl input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--deep);-webkit-appearance:auto}.payl span:last-child{margin-right:auto}
+.rest{background:var(--kraft2);border-radius:14px;padding:12px 14px}.rest b{font-size:21px}.rest label{margin-top:8px}
+.slip{border:1px solid var(--line);border-radius:14px;max-height:54vh;overflow-y:auto}.slip img{display:block;width:100%}.slip p{padding:40px;text-align:center;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tape"><header>
+    <h1>كوموندات أوريفلام</h1>
+    <button id="sync" class="pill" data-a="sync">…</button>
+    <button class="ic" data-a="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+  </header><div class="hero" id="hero"></div></div>
+  <main id="main"></main>
+</div>
+<nav><div>
+  <button data-a="tab" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>الكوموندات</button>
+  <button class="add" data-a="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>زيد</button>
+  <button data-a="tab" data-v="check"><svg viewBox="0 0 24 24"><path d="M4 6h9M4 12h6M4 18h6M13 15l3 3 5-6"/></svg>تشيكي</button>
+  <button data-a="tab" data-v="past"><svg viewBox="0 0 24 24"><path d="M4 5h16v4H4zM6 9v10h12V9M10 13h4"/></svg>الأرشيف</button>
+</div></nav>
+
+<section id="addS" class="sheet" hidden><div class="wrap">
+  <div class="tape"><header><h1>زيد كوموندات</h1><button class="pill" data-a="closeAdd">رجع</button></header></div>
+  <h2 class="step"><i>1</i>صور التيكيات</h2>
+  <div class="pick">
+    <button data-a="cam"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 12h8"/></svg>سكاني<small>نيشان بالكاميرا</small></button>
+    <label><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.5"/><path d="M5 18l5-5 3 3 3-3 4 4"/></svg>من الكاليري<small>وحدة ولا بزاف</small><input id="files" type="file" accept="image/*" multiple></label>
+  </div>
+  <input id="retake" type="file" accept="image/*" capture="environment" hidden>
+  <p id="prog" class="hint" role="status" hidden></p>
+  <div id="rejects" role="alert"></div>
+  <div id="dups" role="status"></div>
+  <button class="link" data-a="manual">ولا كتب وحدة بيدك</button>
+  <h2 class="step" id="st2" hidden><i>2</i>راجع اللائحة</h2>
+  <div id="drafts" class="g" hidden></div>
+  <div id="dueBox">
+    <h2 class="step"><i>3</i>فوقاش غتاخد الفلوس؟</h2>
+    <div class="chips" id="chips"></div>
+    <label>نهار آخر<input id="dueOn" type="date"></label>
+    <div class="tot"><span id="totN"></span><b class="n" id="totP"></b></div>
+    <p class="err" id="saveErr"></p>
+    <button class="btn go" data-a="save" id="saveB"></button>
+  </div>
+</div></section>
+
+<section id="cam" class="sheet" hidden>
+  <div class="v"><video id="video" playsinline muted autoplay></video><div id="msg" role="status"></div></div>
+  <div class="b"><p id="camN"></p><button class="btn" id="torch" data-a="torch" aria-label="الفلاش" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v11h-4V10L8 7zM12 13v2"/></svg></button><button class="btn" data-a="camDone">سالينا</button></div>
+</section>
+<div id="modal" class="modal" hidden></div>
+<div id="lock" hidden><svg class="f" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M9 9v1.5M15 9v1.5M12 9v4h-1M9 15.5c1.8 1.4 4.2 1.4 6 0"/></svg><h2>كوموندات أوريفلام</h2><button class="btn go" data-a="unlock">حل بـ Face ID</button><p class="err" id="lkE" role="alert"></p><button class="link" data-a="lockCode" id="lkB">دخل بالكود ديال الاحتياط</button><form id="lkF" hidden><input id="lkI" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="الكود ديال الاحتياط"><button class="btn go">حل</button></form></div>
+<div id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.4/dist/iife/reader/index.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js" defer></script>
+<script>
+'use strict';
+{
+/* ---------- أدوات ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const toDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => iso(new Date());
+const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const gap = (a, b) => Math.round((toDate(b) - toDate(a)) / 864e5);
+const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const dm = s => { const d = toDate(s); return d.getDate() + '/' + (d.getMonth() + 1); };
+const dayName = s => { const g = gap(today(), s); return g === 0 ? 'اليوم' : g === 1 ? 'غدا' : g === -1 ? 'البارح' : DAYS[toDate(s).getDay()]; };
+const full = s => dayName(s) + ' ' + dm(s);
+const round = n => Math.round(n * 100) / 100;
+const sum = l => round(l.reduce((t, o) => t + (Number(o.price) || 0), 0));
+const money = n => { const [a, b] = round(n).toFixed(2).split('.'); return '\u2066' + a.replace(/\B(?=(\d{3})+$)/g, '\u00a0') + (b === '00' ? '' : ',' + b) + '\u2069'; };
+const raw = n => String(round(n)).replace('.', ',');
+const num = s => { const t = String(s ?? '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/\s/g, '').replace(',', '.'); return /^\d+(\.\d{1,2})?$/.test(t) ? Number(t) : NaN; };
+/* الدفعات مسجلة بحال: 2026-12-26=500;2026-12-28=711 */
+const paysOf = o => String(o.pays || '').split(';').filter(Boolean).map(x => { const [d, a] = x.split('='); return { d, a: Number(a) || 0 }; });
+const packPays = l => l.map(p => p.d + '=' + round(p.a)).join(';');
+const got = o => round(paysOf(o).reduce((t, p) => t + p.a, 0));
+const left = o => o.status === 'pending' ? round(o.price - got(o)) : 0;
+const sumLeft = l => round(l.reduce((t, o) => t + left(o), 0));
+const settle = (o, pays) => { const x = { ...o, pays: packPays(pays) }, full = pays.length > 0 && got(x) >= o.price; return { ...x, status: full ? 'paid' : 'pending', paidOn: full ? pays[pays.length - 1].d : '', liv: full ? o.liv || '' : '' }; };
+const addPay = (o, a) => settle(o, [...paysOf(o), { d: today(), a }]);
+/* كل سطر جاي من الشيت ولا من التيليفون كيتراجع، باش شي حاجة مكتوبة غلط ما تطيحش الأبليكاسيون */
+const okDay = v => { let t = String(v ?? '').trim(); const m = t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/); if (m) t = m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0'); t = t.slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) && iso(toDate(t)) === t ? t : ''; };
+function norm(o) {
+  if (!o || typeof o !== 'object' || !o.id) return null;
+  const x = { ...o, id: String(o.id), code: String(o.code ?? '').trim(), name: String(o.name ?? ''), price: Math.max(0, round(Number(o.price) || 0)), note: String(o.note ?? ''), liv: okDay(o.liv), updatedAt: String(o.updatedAt ?? '') };
+  x.scannedOn = okDay(o.scannedOn) || okDay(o.dueOn) || today(); x.dueOn = okDay(o.dueOn) || x.scannedOn; x.paidOn = okDay(o.paidOn);
+  x.status = ['pending', 'paid', 'returned', 'deleted'].includes(o.status) ? o.status : 'pending';
+  const p = paysOf(o).map(q => ({ d: okDay(q.d), a: round(q.a) })).filter(q => q.d && q.a > 0); x.pays = packPays(p);
+  if (x.status === 'paid' && got(x) < x.price) { const d = x.paidOn || x.dueOn; x.pays = packPays([...p, { d, a: x.price - got(x) }]); x.paidOn = d; }
+  if (x.status === 'paid' && !x.paidOn) x.paidOn = p.length ? p[p.length - 1].d : x.dueOn;
+  if (x.status === 'pending' && x.price > 0 && got(x) >= x.price) { x.status = 'paid'; x.paidOn = p[p.length - 1].d; }
+  return x;
+}
+const cmd = n => n === 1 ? 'كوموند وحدة' : n + ' كوموندات';
+const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
+
+/* ---------- الداتا ---------- */
+const list = v => (Array.isArray(v) ? v : []).map(norm).filter(Boolean);
+let orders = list(load('cod.orders', [])), queue = list(load('cod.queue', [])), cfg = load('cod.cfg', { url: '', pin: '' });
+let drafts = load('cod.drafts', []).map(d => ({ ...d, busy: false })), dueOn = plus(3), tab = 'home', query = '', syncState = 'ok', syncing = false, again = false;
+const persist = () => { if (!store('cod.orders', orders) | !store('cod.queue', queue)) toast('التيليفون عامر، ما قدرتش نسجل!'); };
+function put(list) {
+  const now = new Date().toISOString();
+  for (const o of list) {
+    const x = { ...o, updatedAt: now };
+    const i = orders.findIndex(k => k.id === x.id);
+    if (x.status === 'deleted') { if (i >= 0) orders.splice(i, 1); }
+    else if (i < 0) orders.push(x); else orders[i] = x;
+    queue = queue.filter(k => k.id !== x.id); queue.push(x);
+  }
+  persist(); shownData = ''; render(); sync();
+}
+async function call(url, pin, ops, more) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 40000);
+  try {
+    const r = await fetch(url, { method: 'POST', body: JSON.stringify({ pin, ops, ...more }), signal: ctl.signal });
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+let shownData = '', oldSheet = false, reminder = false;
+async function sync() {
+  if (!cfg.url) return showSync();
+  if (syncing) { again = true; return; }
+  syncing = true; syncState = 'busy'; showSync();
+  const sent = queue.slice();
+  try {
+    const r = await call(cfg.url, cfg.pin, sent);
+    if (!r.ok) syncState = r.error === 'pin' ? 'pin' : r.error === 'locked' ? 'locked' : 'bad';
+    else {
+      queue = queue.filter(q => !sent.includes(q));
+      const wait = new Map(queue.map(q => [q.id, q]));
+      /* شيت قديمة ما كتعرفش الملاحظة والليفري: كنخليو اللي عندنا */
+      oldSheet = !(r.v >= 2); reminder = !!r.reminder; const mine = oldSheet ? new Map(orders.map(o => [o.id, o])) : null;
+      orders = list(r.orders).map(o => mine?.has(o.id) ? { ...o, note: mine.get(o.id).note, liv: mine.get(o.id).liv } : o).filter(o => !wait.has(o.id)).concat(queue.filter(q => q.status !== 'deleted'));
+      syncState = 'ok'; persist(); const now = JSON.stringify(orders); if (now !== shownData) { shownData = now; render(); } sendPhotos();
+    }
+  } catch { syncState = 'off'; }
+  syncing = false; showSync();
+  if (again) { again = false; if (syncState === 'ok') sync(); }
+}
+function showSync() {
+  const b = $('sync'), w = queue.length;
+  b.hidden = !cfg.url; b.textContent = !cfg.url ? '' : { busy: 'كيتسجل…', ok: 'مسجل', pin: 'الكود السري غالط', locked: 'تسنى 15 دقيقة', off: 'بلا كونيكسيون', bad: 'مشكل فالشيت' }[syncState] + (w && syncState !== 'busy' ? ' (' + w + ')' : '');
+  b.className = 'pill ' + (cfg.url && ['pin', 'locked', 'bad'].includes(syncState) ? 'bad' : '');
+}
+
+/* ---------- العرض ---------- */
+const pending = () => orders.filter(o => o.status === 'pending');
+const group = (l, k) => { const m = new Map(); for (const o of l) m.has(o[k]) ? m.get(o[k]).push(o) : m.set(o[k], [o]); return m; };
+const ico = d => `<svg viewBox="0 0 24 24">${d}</svg>`;
+const IC = { msg: ico('<path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/>'), send: ico('<path d="M4 12l16-8-6 16-3-6z"/>'), save: ico('<path d="M12 4v10M8 10l4 4 4-4M5 19h14"/>'), clock: ico('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'), prev: ico('<path d="M9 6l6 6-6 6"/>'), nxt: ico('<path d="M15 6l-6 6 6 6"/>'), pen: ico('<path d="M5 19l1-4L16 5l3 3L9 18zM14 7l3 3"/>'), face: ico('<path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M9 9v1.5M15 9v1.5M12 9v4h-1M9 15.5c1.8 1.4 4.2 1.4 6 0"/>'), link: ico('<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>'), box: ico('<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>'), ok: ico('<path d="M5 13l4 4L19 7"/>'), part: ico('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/>'), back: ico('<path d="M9 7L4 12l5 5M4 12h11a5 5 0 010 10"/>'), cash: ico('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>'), doc: ico('<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>'), cal: ico('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'), warn: ico('<path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/>'), swipe: ico('<path d="M4 12h15M14 7l5 5-5 5"/>'), grip: ico('<path d="M9 6l6 6-6 6"/>').replace('<svg', '<svg class="grip"'), down: ico('<path d="M6 9l6 6 6-6"/>') };
+function row(o, pay) {
+  const h = got(o), part = o.status === 'pending' && h > 0, id = esc(o.id);
+  const c = pay ? (pay.a < o.price ? 'part' : 'paid') : o.status === 'paid' ? 'paid' : o.status === 'returned' ? 'back' : part ? 'part' : '';
+  const tag = pay ? (pay.a < o.price ? 'جزء من ' + money(o.price) : 'خالصة') : o.status === 'paid' ? 'خالصة' : o.status === 'returned' ? 'روتور' : part ? 'خديتي ' + money(h) : 'باقي';
+  const side = pay ? `<button class="no" data-a="unpay" data-i="${pay.i}" data-id="${id}">${IC.back}حيد الدفعة</button>`
+    : o.status !== 'pending' ? `<button class="no" data-a="tick" data-id="${id}">${IC.back}رجعها باقية</button>`
+    : `<button class="ok" data-a="tick" data-id="${id}">${IC.ok}تخلصات</button><button data-a="part" data-id="${id}">${IC.part}غير جزء</button>`;
+  return `<div class="row ${c}"><button class="open" data-a="edit" data-id="${id}"><span class="box">${c === 'paid' ? IC.ok : c === 'part' ? IC.part : c === 'back' ? IC.back : IC.box}</span><span class="mid"><b><bdi class="n">${esc(o.code)}</bdi></b>${o.name ? `<small><bdi>${esc(o.name)}</bdi></small>` : ''}${o.note ? `<span class="memo"><bdi>${esc(o.note)}</bdi></span>` : ''}${!pay && o.status === 'pending' && gap(o.scannedOn, today()) >= prefs.hold ? `<span class="old">محجوزة ${gap(o.scannedOn, today())} أيام</span>` : ''}</span><span class="amt"><b class="n">${money(pay ? pay.a : part ? left(o) : o.price)}</b><span class="tag">${tag}</span></span>${IC.grip}</button><div class="side">${side}</div></div>`;
+}
+let prefs = { hold: 4, ...load('cod.prefs', {}) };
+let month = today().slice(0, 7);
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر'], shift = (m, n) => { const [y, k] = m.split('-').map(Number); return iso(new Date(y, k - 1 + n, 1)).slice(0, 7); };
+const folds = new Map(), cal = d => `<span class="cal"><b>${toDate(d).getDate()}</b>${MONTHS[toDate(d).getMonth()]}</span>`;
+let swiped = load('cod.swiped', 0);
+const tip = () => swiped < 3 ? `<p class="tip">${IC.swipe}جر السطر لليمن، ولا برك عليه مطول، باش تسجل الخلاص</p>` : '';
+function card(day, l, first) {
+  const g = gap(today(), day), late = g < 0, isOpen = folds.get(day) ?? true, D = esc(day);
+  const have = round(l.reduce((s, o) => s + got(o), 0)), total = sum(l);
+  const when = late ? 'فات عليها ' + (g === -1 ? 'نهار' : -g + ' أيام') : g > 1 ? 'من هنا ' + g + ' أيام' : '';
+  return `<section class="g ${late ? 'late' : ''}"><button class="gh" data-a="fold" data-v="${D}" aria-expanded="${!!isOpen}">${cal(day)}<span class="gt"><b>${dayName(day)}</b><small>${cmd(l.length)}${when ? ' · ' + when : ''}</small></span><span class="ga"><b class="n">${money(sumLeft(l))}</b><small>${have ? 'باقي من ' + money(total) : 'درهم'}</small></span>${IC.down}</button>`
+    + (have ? `<div class="bar" role="img" aria-label="خديتي ${esc(raw(have))} من ${esc(raw(total))}"><i style="width:${Math.min(100, have / total * 100)}%"></i></div>` : '')
+    + (isOpen ? (first ? tip() : '') + l.map(o => row(o)).join('') + `<div class="acts"><button class="btn go" data-a="pay" data-v="${D}">${IC.cash}سجل الخلاص ديال هاد النهار</button><button class="btn" data-a="slip" data-v="${D}">${IC.doc}الوصل</button><button class="btn" data-a="move" data-v="${D}">${IC.cal}أجّل</button></div>` : '') + '</section>';
+}
+const plain = (title, sub, amount, rows) => `<section class="g"><div class="gh"><span class="gt"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span><span class="ga"><b class="n">${amount}</b></span></div>${rows}</section>`;
+function results() {
+  const flat = t => digits(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), q = flat(query.trim());
+  if (q) {
+    const f = orders.filter(o => flat(o.code + ' ' + o.name + ' ' + o.note).includes(q)).sort((a, b) => a.dueOn < b.dueOn ? 1 : -1).slice(0, 60);
+    return f.length ? plain(cmd(f.length), '', '', f.map(o => row(o)).join('')) : '<div class="empty"><h2>ما لقيت والو</h2></div>';
+  }
+  let done = [];
+  for (const o of orders) { paysOf(o).forEach((p, i) => done.push({ o, k: p.d, pay: { ...p, i } })); if (o.status === 'returned') done.push({ o, k: o.paidOn || o.dueOn }); }
+  if (done.length) { done = done.filter(x => x.k.slice(0, 7) === month); if (!done.length) return '<div class="empty"><h2>ما كاين والو فهاد الشهر</h2></div>'; }
+  if (!done.length) return '<div class="empty"><span class="box">' + IC.box + '</span><h2>الأرشيف خاوي</h2><p>الفلوس اللي غتاخد غتلقاها هنا.</p></div>';
+  return [...group(done, 'k')].sort((a, b) => a[0] < b[0] ? 1 : -1).map(([d, l]) => plain(full(d), 'الفلوس اللي خديتي', money(l.reduce((t, x) => t + (x.pay ? x.pay.a : 0), 0)), l.map(x => row(x.o, x.pay)).join('') + (l.some(x => x.pay) ? `<div class="acts"><button class="btn" style="grid-column:1/-1" data-a="slipPaid" data-v="${esc(d)}">${IC.doc}الوصل ديال هاد النهار</button></div>` : ''))).join('');
+}
+function render() {
+  document.querySelectorAll('nav [data-v]').forEach(b => b.dataset.v === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  const all = pending(), t = today(), now = all.filter(o => o.dueOn <= t), late = now.filter(o => o.dueOn < t), m = $('main');
+  const have = round(orders.reduce((s, o) => s + paysOf(o).reduce((q, p) => q + (p.d === t ? p.a : 0), 0), 0)), need = sumLeft(now);
+  $('hero').innerHTML = tab === 'check' ? '<p style="font-size:20px;font-weight:600">واش تخلصات قبل ما تطلعها ليفري؟</p><p class="cap">عطيني سكرين ديال اللائحة، ونقول ليك كل كود شنو خاصو.</p>' : tab === 'past' ? `<div class="mon"><button data-a="month" data-v="-1" aria-label="الشهر اللي قبل">${IC.prev}</button><p>خديتي فـ${MONTHS[Number(month.slice(5)) - 1]} ${month.slice(0, 4)}</p><button data-a="month" data-v="1" aria-label="الشهر اللي من بعد" ${month >= t.slice(0, 7) ? 'disabled' : ''}>${IC.nxt}</button></div><strong><bdi class="n">${money(orders.reduce((s, o) => s + paysOf(o).reduce((q, p) => q + (p.d.slice(0, 7) === month ? p.a : 0), 0), 0))}</bdi><small>درهم</small></strong>`
+    : `<p>خاصك تاخد اليوم، ${DAYS[new Date().getDay()]} ${dm(t)}</p><strong><bdi class="n">${money(need)}</bdi><small>درهم</small></strong>${have ? `<div class="bar"><i style="width:${have / (have + need) * 100}%"></i></div><p class="cap">خديتي اليوم ${money(have)} درهم</p>` : ''}${need > 0 ? `<button class="rem" data-a="remind">${IC.msg}ذكر السيد بالخلاص</button>` : ''}`;
+  if (tab === 'check') {
+    if (!$('ckR')) m.innerHTML = `<label class="up">${IC.doc}<span>ختار السكرين ديال اللائحة</span><input id="ckF" type="file" accept="image/*" multiple></label><form class="find" id="ckT"><input id="ckI" class="ltr" inputmode="numeric" placeholder="ولا كتب الكود" aria-label="الكود" autocomplete="off"><button class="btn">قلب</button></form><p class="hint" id="ckM" role="status"></p><div id="ckR"></div><div id="ckL"></div>`;
+    $('ckR').innerHTML = checkList(); $('ckL').innerHTML = livList();
+  } else if (tab === 'past') {
+    if (!$('q')) m.innerHTML = '<input id="q" type="search" placeholder="قلب بالكود ولا بالسمية" aria-label="قلب"><button class="btn" style="width:100%;margin-bottom:14px" data-a="report">' + IC.save + 'تقرير الشهر (Excel)</button><div id="res"></div>';
+    $('q').value = query; $('res').innerHTML = results();
+  } else {
+    const days = [...group(all, 'dueOn')].sort((a, b) => a[0] < b[0] ? -1 : 1), firstOpen = days.find(([d]) => folds.get(d) ?? true)?.[0];
+    const part = (title, f, c) => { const x = days.filter(f); return x.length ? `<h2 class="sec ${c}">${title}</h2>` + x.map(([d, l]) => card(d, l, d === firstOpen)).join('') : ''; };
+    m.innerHTML = `<div class="stats"><${all.length ? 'button data-a="slipAll"' : 'div'}><span>${IC.box}باقي عندو كامل</span><b>${money(sumLeft(all))}</b>${all.length ? '<em>الكشف الكامل</em></button>' : '</div>'}<div ${late.length ? 'class="late"' : ''}><span>${IC.warn}معطلة</span><b>${money(sumLeft(late))}</b></div></div>`
+      + (cfg.url ? '' : '<p class="hint">الداتا غير فهاد التيليفون. <button data-a="link">ربط مع Google Sheet</button></p>')
+      + (part('معطلة', ([d]) => d < t, 'red') + part('اليوم', ([d]) => d === t, '') + part('الجاية', ([d]) => d > t, '') || `<div class="empty"><span class="box">${IC.box}</span><h2>${orders.length ? 'كلشي خالص' : 'ما كاين حتى كوموند'}</h2><p>برك على «زيد»، صور التيكي، والباقي عليا.${orders.length ? ' الخالصين كاينين فالأرشيف.' : ''}</p></div>`);
+  }
+  const nl = toLiv().length, cb = document.querySelector('nav [data-v=check]'); cb.querySelector('.dot')?.remove(); if (nl) cb.insertAdjacentHTML('beforeend', `<span class="dot n">${nl > 99 ? '99+' : nl}</span>`);
+  if (!$('addS').hidden) drawDups();
+  showSync();
+}
+let tt;
+function toast(text, undo, slip) {
+  clearTimeout(tt); const t = $('toast'); t.hidden = false; t.innerHTML = '<span></span>'; t.firstChild.textContent = text;
+  const add = (l, f) => { const b = document.createElement('button'); b.textContent = l; b.onclick = () => { t.hidden = true; f(); }; t.append(b); };
+  if (slip) add('الوصل', slip); if (undo) add('رجع', undo);
+  tt = setTimeout(() => t.hidden = true, slip ? 12000 : undo ? 8000 : 3500);
+}
+const change = (l, patch, text, slip) => { const old = l.map(o => ({ ...o })); put(l.map(o => typeof patch === 'function' ? patch(o) : { ...o, ...patch })); toast(text, () => put(old), slip); };
+const ofDay = d => pending().filter(o => o.dueOn === d);
+/* ---------- الوصل ديال السيد ---------- */
+let info = { me: '', to: '', phone: '', ...load('cod.info', {}) };
+const dmy = s => { const [y, m, d] = s.split('-'); return d + '/' + m + '/' + y; };
+const idsOf = d => orders.filter(o => o.dueOn === d && o.status !== 'returned').map(o => o.id);
+function slipData(ids) {
+  const l = ids.map(i => orders.find(o => o.id === i)).filter(o => o && o.status !== 'returned');
+  const total = sum(l), paid = round(l.reduce((t, o) => t + got(o), 0)), rest = round(total - paid), pays = new Map();
+  for (const o of l) for (const p of paysOf(o)) pays.set(p.d, round((pays.get(p.d) || 0) + p.a));
+  const due = [...new Set(l.filter(o => o.status === 'pending').map(o => o.dueOn))].sort();
+  return { l, total, paid, rest, pays: [...pays].sort((a, b) => a[0] < b[0] ? -1 : 1), due, multi: due.length > 1, state: !paid ? 'في انتظار الأداء' : rest > 0 ? 'أداء جزئي' : 'تم الأداء بالكامل' };
+}
+function message(ids) {
+  const s = slipData(ids);
+  return [`*وصل كوموندات أوريفلام* (${s.state})`, info.to && 'إلى السيد: ' + info.to, info.me && 'من طرف: ' + info.me, `التاريخ: ${dmy(today())}`, !s.multi && s.due.length && `موعد الأداء: ${s.due.map(d => DAYS[toDate(d).getDay()] + ' ' + dmy(d)).join('، ')}`, '',
+    ...s.l.map((o, i) => `${i + 1}. ${o.code} : ${raw(o.price)} درهم` + (!got(o) ? '' : left(o) > 0 ? ` (المؤدى ${raw(got(o))}، الباقي ${raw(left(o))})` : ' (خالصة)') + (s.multi && left(o) > 0 ? ` - موعدها ${DAYS[toDate(o.dueOn).getDay()]} ${dm(o.dueOn)}` : '')), '',
+    `المجموع (${s.l.length}): ${raw(s.total)} درهم`, ...(s.paid ? [...s.pays.map(([d, a]) => `المؤدى يوم ${dmy(d)}: ${raw(a)} درهم`), `*الباقي: ${raw(s.rest)} درهم*`] : [`*المبلغ الواجب أداؤه: ${raw(s.total)} درهم*`])].filter((x, i) => x || (x === '' && i > 2)).join('\n');
+}
+async function slipImage(ids) {
+  try { await Promise.all([400, 500, 600, 700].map(w => document.fonts.load(w + ' 30px "IBM Plex Sans Arabic"', 'وصل 12'))); } catch {}
+  const s = slipData(ids), W = 1080, M = 80, R = W - M, INK = '#16241f', SOFT = '#5f6e68', DEEP = '#10453a', F = '"IBM Plex Sans Arabic","SF Arabic",Tahoma,sans-serif';
+  const meta = [[info.to && 'إلى: ' + info.to, info.me && 'من: ' + info.me], [dmy(today()), !s.multi && s.due.length && 'موعد الأداء: ' + s.due.map(d => DAYS[toDate(d).getDay()] + ' ' + dmy(d)).join('، ')]].map(l => l.filter(Boolean)).filter(l => l.length);
+  const note = o => [got(o) ? (left(o) > 0 ? `المؤدى ${money(got(o))}، الباقي ${money(left(o))}` : 'خالصة') : '', s.multi && left(o) > 0 ? `موعدها ${DAYS[toDate(o.dueOn).getDay()]} ${dm(o.dueOn)}` : ''].filter(Boolean).join('   ·   '), rowH = o => note(o) ? 104 : 78;
+  const sums = s.paid ? [['المجموع', s.total], ...s.pays.map(([d, a]) => ['المؤدى يوم ' + dmy(d), a])] : [];
+  const B = 176, H = B + 34 + meta.length * 46 + 44 + s.l.reduce((t, o) => t + rowH(o), 0) + 30 + sums.length * 56 + 130 + 60;
+  const c = canvas(W, H), x = c.getContext('2d'); x.direction = 'rtl'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  const T = (t, X, Y, size, w = 400, col = INK, al = 'right', max) => { x.font = `${w} ${size}px ${F}`; x.fillStyle = col; x.textAlign = al; x.fillText(t, X, Y, max); };
+  const rule = Y => { x.fillStyle = '#e1e8e4'; x.fillRect(M, Y, W - 2 * M, 2); };
+  x.fillStyle = '#a9e3d1'; x.fillRect(0, 0, W, B); x.fillStyle = '#10453a88'; for (let i = 0; i < W; i += 24) { x.fillRect(i, B - 20, 14, 3); x.fillRect(i + 10, B - 11, 14, 3); }
+  T('وصل كوموندات أوريفلام', R, 78, 46, 700, DEEP);
+  x.font = `600 28px ${F}`; const sw = x.measureText(s.state).width + 44; x.fillStyle = s.paid && !(s.rest > 0) ? DEEP : '#fff'; x.beginPath(); x.roundRect ? x.roundRect(M, 50, sw, 56, 28) : x.rect(M, 50, sw, 56); x.fill();
+  T(s.state, M + sw / 2, 79, 28, 600, s.paid && !(s.rest > 0) ? '#fff' : DEEP, 'center');
+  let y = B + 34;
+  for (const l of meta) { T(l.join('   ·   '), R, y + 23, 28, 400, SOFT, 'right', W - 2 * M); y += 46; }
+  y += 42; rule(y); y += 2;
+  for (const o of s.l) {
+    const h = rowH(o), n = note(o), Y = y + (n ? 38 : h / 2);
+    T('\u2066' + o.code + '\u2069', R, Y, 32); T(money(o.price), M, Y, 32, 500, INK, 'left');
+    if (n) T(n, R, y + 76, 25, 400, left(o) > 0 ? SOFT : DEEP);
+    y += h; rule(y - 2);
+  }
+  y += 30;
+  for (const [a, b] of sums) { T(a, R, y + 28, 29, 400, SOFT); T(money(b), M, y + 28, 32, 400, INK, 'left'); y += 56; }
+  x.fillStyle = '#e2f5ee'; x.beginPath(); x.roundRect ? x.roundRect(M - 24, y, W - 2 * M + 48, 118, 24) : x.rect(M - 24, y, W - 2 * M + 48, 118); x.fill();
+  T(s.paid ? 'الباقي' : `المجموع (${cmd(s.l.length)})`, R, y + 60, 32, 600, DEEP); T(money(s.rest) + ' درهم', M, y + 58, 50, 700, DEEP, 'left');
+  return c;
+}
+let slipIds = [], slipFile = null, slipN = 0;
+async function slip(ids) {
+  slipIds = ids; slipFile = null; const me = ++slipN;
+  modal(`<h2>الوصل ديال السيد</h2><div class="slip"><p>كنوجد الوصل…</p></div>
+  <button type="button" class="btn go" id="slipB" data-a="slipSend" disabled>صيفط فواتساب</button>
+  <div class="btns" style="justify-content:space-between"><button type="button" class="link" data-a="slipText">صيفطو كتابة</button><button type="button" class="link" data-a="slipInfo">بدل السميات</button><button type="button" class="link" data-a="close">سد</button></div>`, () => {});
+  const c = await slipImage(ids); if (me !== slipN || !document.querySelector('.slip')) return;
+  const im = new Image(); im.alt = message(ids); im.src = c.toDataURL('image/png'); document.querySelector('.slip').replaceChildren(im);
+  c.toBlob(b => { if (me === slipN && b) { slipFile = new File([b], 'wasl-' + today() + '.png', { type: 'image/png' }); const e = $('slipB'); if (e) e.disabled = false; } }, 'image/png');
+}
+async function slipSend() {
+  if (!slipFile) return;
+  if (navigator.canShare?.({ files: [slipFile] })) { try { await navigator.share({ files: [slipFile] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  toast('برك مطول على التصويرة، نسخها ولا سجلها، وصيفطها.');
+}
+const waPhone = () => { const d = info.phone.replace(/\D/g, '').replace(/^00/, ''); return /^0\d{9}$/.test(d) ? '212' + d.slice(1) : d; };
+function slipInfo() {
+  modal(`<h2>المعلومات ديال الوصل</h2><label>السمية اللي غتبان من جهتك<input id="iM" dir="auto" value="${esc(info.me)}" autocomplete="off"></label><label>سمية السيد<input id="iT" dir="auto" value="${esc(info.to)}" autocomplete="off"></label><label>واتساب ديالو<input id="iP" class="ltr" type="tel" value="${esc(info.phone)}" placeholder="06…" autocomplete="off"></label><p class="err" id="iE"></p><div class="btns"><button class="btn go">سجل</button><button type="button" class="btn" data-a="slipBack">رجع</button></div>`, () => {
+    const phone = $('iP').value.trim(); if (phone && !/^\+?[\d\s.-]{9,18}$/.test(phone)) return $('iE').textContent = 'النمرة ماشي صحيحة.';
+    info = { me: $('iM').value.trim(), to: $('iT').value.trim(), phone }; store('cod.info', info); if (slipIds.length) slip(slipIds); else { closeModal(); toast('تسجلات المعلومات'); }
+  });
+}
+
+/* ---------- النوافذ ---------- */
+function modal(html, submit) {
+  const m = $('modal'); m.innerHTML = `<form novalidate>${html}</form>`; m.hidden = false; $('toast').hidden = true;
+  m.firstChild.onsubmit = e => { e.preventDefault(); submit(m.firstChild); };
+}
+let toOpen = false;
+const closeModal = () => { $('modal').hidden = true; $('modal').innerHTML = ''; };
+$('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
+function form(o, draft) {
+  modal(`<h2>${draft ? 'الكوموند' : 'تفاصيل الكوموند'}</h2><img class="photo" id="eI" alt="تصويرة التيكي" data-a="zoom" hidden><p class="err">${esc(draft ? problem(o) : '')}</p><div class="two"><label>الكود<input id="eC" class="ltr" value="${esc(o.code)}" autocomplete="off"></label><label>الثمن (درهم)<input id="eP" class="ltr" inputmode="decimal" value="${esc(o.price)}"></label></div><label>السمية<input id="eN" dir="auto" value="${esc(o.name)}" autocomplete="off"></label><label>ملاحظة (غير ليك، ما كتبانش فالوصل)<input id="eO" dir="auto" maxlength="150" value="${esc((draft ? o.memo : o.note) || '')}" autocomplete="off"></label>
+  ${draft ? '' : `<label>نهار الخلاص<input id="eD" type="date" value="${esc(o.dueOn)}"></label><div><label>الحالة</label><div class="chips" style="margin-top:5px" id="eS">${[['pending', got(o) && o.status === 'pending' ? 'خلص جزء' : 'باقي'], ['paid', 'خالصة'], ['returned', 'روتور']].map(([k, t]) => `<button type="button" data-a="state" data-v="${k}" aria-pressed="${k === o.status}">${t}</button>`).join('')}</div></div>`}<p class="err" id="eE"></p>
+  <div class="btns"><button class="btn go">سجل</button><button type="button" class="btn grey" data-a="close">رجع</button></div>
+  <div class="btns" style="justify-content:space-between">${draft ? `<button type="button" class="link red" data-a="drop" data-id="${esc(o.id)}">حيد من اللائحة</button>` : `<button type="button" class="link red" data-a="del" data-id="${esc(o.id)}">مسح</button>`}</div>`, () => {
+    const code = digits($('eC').value).trim(), price = num($('eP').value), nm = $('eN').value.trim(), memo = $('eO').value.trim(), d = draft ? '-' : $('eD').value;
+    const e = !code ? 'كتب الكود.' : !(price > 0) ? 'الثمن ماشي صحيح.' : !d ? 'ختار النهار.' : !draft && price < got(o) ? 'خديتي ديجا ' + money(got(o)) + ' درهم، الثمن ما يمكنش يكون قل.' : orders.some(x => x.id !== o.id && x.code === code && x.status !== 'returned') || drafts.some(x => x.id !== o.id && x.code === code) ? 'هاد الكود ديجا كاين.' : '';
+    if (draft && code && known(code)) return showDup(known(code));
+    if (e) return $('eE').textContent = e;
+    if (draft) { Object.assign(o, { code, price, name: nm, memo, sure: true, note: '' }); if (!drafts.includes(o)) drafts.push(o); closeModal(); if (toOpen) { toOpen = false; A.add(); } return totals(); }
+    const cur = orders.find(x => x.id === o.id) || o, x = { ...cur, code, price, name: nm, note: memo, dueOn: d };
+    const st = document.querySelector('#eS [aria-pressed=true]').dataset.v, pays = paysOf(cur);
+    let y;
+    if (st === 'returned') y = { ...x, status: 'returned', paidOn: cur.status === 'returned' ? cur.paidOn : today() };
+    else if (st === 'pending') y = settle(x, cur.status === 'paid' ? pays.slice(0, -1) : pays);
+    else { y = settle(x, pays); if (cur.status !== 'paid' && y.status !== 'paid') y = addPay(y, round(price - got(y))); }
+    closeModal(); change([cur], () => y, y.status === cur.status ? 'تبدلات' : { paid: 'خالصة، مشات للأرشيف', pending: 'رجعات باقية', returned: 'تسجلات روتور' }[y.status]);
+  });
+  const i = $('eI'); photoOf(o.id, !draft && o.photo).then(u => { if (u) { i.src = u; i.hidden = false; } });
+}
+const edit = id => { const o = orders.find(x => x.id === id); if (o) form(o); };
+/* ---------- التصاور: كيتخزنو فالتيليفون، ومن بعد فـGoogle Drive ---------- */
+let idb;
+const photoDb = () => idb ||= new Promise((ok, no) => { const q = indexedDB.open('cod', 1); q.onupgradeneeded = () => q.result.createObjectStore('photos', { keyPath: 'id' }); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+async function photos(mode, f) { const t = (await photoDb()).transaction('photos', mode), q = f(t.objectStore('photos')); return new Promise((ok, no) => { t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); }
+const keepPhoto = (id, data) => photos('readwrite', s => s.put({ id, data, up: 0, at: Date.now() })).catch(() => toast('ما قدرتش نخزن التصويرة'));
+const dropPhoto = id => photos('readwrite', s => s.delete(id)).catch(() => {});
+async function photoOf(id, remote) {
+  try { const p = await photos('readonly', s => s.get(id)); if (p) return p.data; } catch {}
+  if (!remote || !cfg.url) return null;
+  try { const r = await call(cfg.url, cfg.pin, [], { getPhoto: id }); if (r.ok && /^data:image\/jpeg;base64,/.test(r.data)) { photos('readwrite', s => s.put({ id, data: r.data, up: 1, at: Date.now() })).catch(() => {}); return r.data; } } catch {}
+  return null;
+}
+let sending = false, photoWarned = false;
+async function sendPhotos() {
+  if (sending || !cfg.url) return; sending = true;
+  try {
+    for (const id of await photos('readonly', s => s.getAllKeys())) {
+      const p = await photos('readonly', s => s.get(id)), o = orders.find(x => x.id === id);
+      if (!p) continue;
+      if (!o && !drafts.some(d => d.id === id)) { if (Date.now() - p.at > 864e5) await dropPhoto(id); continue; }
+      if (p.up) { if (Date.now() - p.at > 45 * 864e5) await dropPhoto(id); continue; }
+      if (!o || queue.some(q => q.id === id)) continue;
+      const r = await call(cfg.url, cfg.pin, [], { photo: { id, code: o.code, data: p.data } });
+      if (r.ok && r.saved) { await photos('readwrite', s => s.put({ ...p, up: 1 })); o.photo = true; }
+      else { if (!photoWarned) { photoWarned = true; toast('التصاور باقيين غير فالتيليفون. شوف الإذن ديال Google Drive.'); } break; }
+    }
+  } catch {}
+  sending = false;
+}
+
+/* الخلاص: كامل، ولا شي كوموندات، ولا غير جزء من المبلغ */
+function pay(day, only) {
+  const l = ofDay(day).filter(o => !only || o.id === only); if (!l.length) return;
+  const all = sumLeft(l);
+  modal(`<h2>خلاص ${full(day)}</h2><p style="color:var(--soft)">خاصك تاخد <b>${money(all)}</b> درهم. ${only ? 'كتب شحال عطاك.' : 'حيد العلامة على اللي ما تخلصاتش، ولا كتب شحال عطاك.'}</p>
+  <div class="payl">${l.map((o, i) => `<label><input type="checkbox" id="pk${i}" data-i="${i}" checked><span class="n">${esc(o.code)}</span><span class="n">${money(left(o))}</span></label>`).join('')}</div>
+  <label>شحال خديتي (درهم)<input id="pA" class="ltr" inputmode="decimal" value="${only ? '' : all}" autocomplete="off"></label>
+  <button type="button" class="link" data-a="cashOpen" style="text-align:start">${IC.cash} حسب بالورقات</button><div class="cash" id="pC" hidden>${[200, 100, 50, 20, 10, 5, 2, 1].map(n => `<label><span class="n">${n}</span><input id="nt${n}" data-n="${n}" inputmode="numeric" maxlength="4" autocomplete="off"></label>`).join('')}</div><p id="pI" style="font-size:14px"></p><div class="rest" id="pR" hidden>الباقي <b id="pL"></b> درهم<label>فوقاش غتاخد الباقي؟<input id="pD" type="date" value="${esc(day)}"></label></div>
+  <p class="err" id="pE"></p><div class="btns"><button class="btn go" id="pB">سجل</button><button type="button" class="btn" data-a="close">رجع</button></div>`, () => {
+    const s = split(); if (s.err) return $('pE').textContent = s.err;
+    const d = $('pD').value; if (s.rest > 0 && !d) return $('pE').textContent = 'ختار نهار الباقي.';
+    closeModal(); const ids = idsOf(day);
+    change(l.map(o => orders.find(x => x.id === o.id) || o), o => { const a = Math.min(s.give.get(o.id) || 0, left(o)), x = a > 0 ? addPay(o, a) : { ...o }; if (x.status === 'pending') x.dueOn = d; return x; }, `خديتي ${money(s.amount)} درهم` + (s.rest > 0 ? `، باقي ${money(s.rest)}` : '، مشاو للأرشيف'), () => slip(ids));
+  });
+  const boxes = [...document.querySelectorAll('.payl input')], picked = () => l.filter((o, i) => boxes[i].checked);
+  const split = () => {
+    const p = picked(), amount = num($('pA').value), max = sumLeft(p), give = new Map();
+    if (!p.length) return { err: 'ختار على الأقل كوموند وحدة.' };
+    if (!(amount > 0)) return { err: 'كتب شحال خديتي.' };
+    if (amount > max) return { err: `هادشي كتر من ثمن اللي مختارين (${money(max)} درهم).` };
+    let r = amount; for (const o of p) { const a = Math.min(r, left(o)); if (a > 0) give.set(o.id, round(a)); r = round(r - a); }
+    return { amount, give, rest: round(all - amount) };
+  };
+  const show = () => {
+    const s = split(); $('pE').textContent = $('pA').value ? s.err || '' : ''; $('pR').hidden = s.err || !(s.rest > 0); $('pI').textContent = '';
+    if (s.err) return;
+    $('pL').textContent = money(s.rest);
+    const f = l.filter(o => s.give.get(o.id) === left(o)).length, part = l.find(o => s.give.has(o.id) && s.give.get(o.id) < left(o));
+    $('pI').textContent = (f ? cmd(f) + ' تخلصو كاملين' : '') + (part ? (f ? '، و' : '') + `\u2066${part.code}\u2069 خلص منها ${money(s.give.get(part.id))} وباقي ${money(left(part) - s.give.get(part.id))}` : '');
+  };
+  boxes.forEach(b => b.onchange = () => { $('pA').value = sumLeft(picked()) || ''; show(); }); $('pA').oninput = show; show();
+  $('pC').oninput = () => { const t = [...document.querySelectorAll('#pC input')].reduce((s, e) => s + (/^\d+$/.test(digits(e.value).trim()) ? Number(digits(e.value)) * Number(e.dataset.n) : 0), 0); $('pA').value = t || ''; show(); };
+}
+const waOpen = t => { location.href = 'https://wa.me/' + waPhone() + '?text=' + encodeURIComponent(t); };
+function remind() {
+  const t = today(), l = pending().filter(o => o.dueOn <= t).sort((a, b) => a.dueOn < b.dueOn ? -1 : 1); if (!l.length) return;
+  const txt = [`السلام عليكم${info.to ? ' ' + info.to : ''}،`, 'تذكير بخصوص كوموندات أوريفلام اللي وصل موعد الأداء ديالها:', '', ...l.map(o => `- ${o.code}: ${raw(left(o))} درهم` + (o.dueOn < t ? ` (كان الموعد ${dm(o.dueOn)})` : '')), '', `المجموع: ${raw(sumLeft(l))} درهم (${cmd(l.length)})`, 'واش مناسب ليك ندوز اليوم نشد المبلغ؟ شكرا.', info.me].filter((x, i) => x || i < 12 + l.length).join('\n').trim();
+  modal(`<h2>ذكر السيد بالخلاص</h2><p style="color:var(--soft)">شوف الميساج، بدل فيه اللي بغيتي، وصيفطو.</p><textarea id="rT" dir="auto">${esc(txt)}</textarea><div class="btns"><button class="btn go">${IC.send}صيفط فواتساب</button><button type="button" class="btn grey" data-a="close">رجع</button></div>`, () => { const v = $('rT').value.trim(); if (v) waOpen(v); });
+}
+/* ---------- الفيشيات: التقرير والنسخة الاحتياطية ---------- */
+async function giveFile(name, type, text) {
+  const f = new File([text], name, { type });
+  if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return true; } catch (e) { if (e.name === 'AbortError') return false; } }
+  const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); return true;
+}
+const cell = v => { let t = String(v ?? ''); if (/^[=+\-@\t]/.test(t)) t = "'" + t; return /[";\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+function report() {
+  const L = []; let tot = 0;
+  for (const o of orders) for (const p of paysOf(o)) if (p.d.slice(0, 7) === month) { L.push([p.d, o, p.a]); tot += p.a; }
+  if (!L.length) return toast('ما كاين حتى خلاص فهاد الشهر');
+  L.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+  const rows = [['نهار الخلاص', 'الكود', 'السمية', 'ثمن الكوموند', 'المبلغ اللي خديتي', 'الباقي فيها', 'نهار التصوير', 'ليفري فالسيستم', 'ملاحظة'], ...L.map(([d, o, a]) => [dmy(d), o.code, o.name, raw(o.price), raw(a), raw(left(o)), dmy(o.scannedOn), o.liv ? dmy(o.liv) : '', o.note]), ['المجموع', '', '', '', raw(tot), '', '', '', '']];
+  giveFile('oriflame-' + month + '.csv', 'text/csv', '\ufeff' + rows.map(x => x.map(cell).join(';')).join('\r\n'));
+}
+function backup() {
+  modal(`<h2>النسخة الاحتياطية</h2><p style="color:var(--soft)">فيشي فيه كاع الكوموندات والخلاص (${orders.length}). التصاور ما كيدخلوش فيه، والكود السري حتى هو.</p><button type="button" class="btn go" data-a="bkSave">${IC.save}خرج نسخة دابا</button><label class="btn" style="cursor:pointer;color:var(--deep);font-size:16px;font-weight:600">رجع نسخة قديمة<input id="bkF" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label><p class="err" id="bE"></p><button type="button" class="btn grey" data-a="close">سد</button>`, () => {});
+  $('bkF').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    let d; try { d = JSON.parse(await f.text()); if (d.app !== 'cod' || !Array.isArray(d.orders)) throw 0; } catch { return $('bE').textContent = 'هاد الفيشي ماشي نسخة ديال هاد الأبليكاسيون.'; }
+    const mine = new Map(orders.map(o => [o.id, o])), l = list(d.orders).filter(o => o.status !== 'deleted' && !(mine.has(o.id) && mine.get(o.id).updatedAt >= o.updatedAt) && !(!mine.has(o.id) && known(o.code)));
+    if (d.info && !info.me && !info.to) { info = { me: String(d.info.me || ''), to: String(d.info.to || ''), phone: String(d.info.phone || '') }; store('cod.info', info); }
+    closeModal(); if (l.length) put(l); toast(l.length ? `رجعات ${cmd(l.length)}` : 'كلشي ديجا كاين، ما تبدل والو');
+  };
+}
+function holdDays() {
+  modal(`<h2>نبهني على المحجوزين</h2><p style="color:var(--soft)">من بعد شحال من نهار تبان علامة حمرا «محجوزة»؟</p><div class="chips">${[2, 3, 4, 5, 6, 7].map(n => `<button type="button" data-a="holdSet" data-v="${n}" aria-pressed="${n === prefs.hold}">${n} أيام</button>`).join('')}</div><button type="button" class="btn grey" data-a="close">سد</button>`, () => {});
+}
+async function mail() {
+  if (!cfg.url) { toast('خاصك تربط Google Sheet هي اللولى'); return linkSheet(); }
+  if (oldSheet) return toast('جدد Code.txt فـApps Script هو اللول');
+  const want = !reminder; toast('كنسجل…');
+  try { const r = await call(cfg.url, cfg.pin, [], { reminder: want }); if (!r.ok) throw 0; reminder = !!r.reminder; toast(reminder ? 'خدام: كل صباح مع 8 غيوصلك إيميل إلا كان شي خلاص' : 'التذكير طافي'); if (!$('modal').hidden && $('setL')) settings(); }
+  catch { toast('ما تسجلش. دير Run لـ authorize فـApps Script وعاود.'); }
+}
+function move(day) {
+  const l = ofDay(day);
+  modal(`<h2>أجّل ${full(day)}</h2><p style="color:var(--soft)">خلي العلامة غير على اللي بغيتي تأجل.</p><div class="payl">${l.map((o, i) => `<label><input type="checkbox" id="mk${i}" checked><span class="n">${esc(o.code)}</span><span class="n">${money(left(o))}</span></label>`).join('')}</div><label>النهار الجديد<input id="mD" type="date" min="${today()}" value="${day > today() ? iso(new Date(toDate(day).getTime() + 36 * 36e5)) : plus(1)}"></label><p class="err" id="mE"></p><div class="btns"><button class="btn go">أجّل</button><button type="button" class="btn grey" data-a="close">رجع</button></div>`, () => {
+    const d = $('mD').value, ids = l.filter((o, i) => $('mk' + i).checked).map(o => o.id);
+    if (!ids.length) return $('mE').textContent = 'ختار على الأقل كوموند وحدة.';
+    if (!d) return $('mE').textContent = 'ختار النهار.';
+    if (d === day) return $('mE').textContent = 'هادا هو نفس النهار.';
+    closeModal(); change(ofDay(day).filter(o => ids.includes(o.id)), { dueOn: d }, cmd(ids.length) + ' تأجلات لـ ' + full(d));
+  });
+}
+function settings() {
+  const o = (a, ic, t, sub, extra = '') => `<button type="button" class="opt" data-a="${a}">${ic}<span><b>${t}</b><small>${sub}</small></span>${extra}</button>`, sw = on => `<i class="sw ${on ? 'on' : ''}" role="img" aria-label="${on ? 'خدام' : 'طافي'}"></i>`;
+  modal(`<h2>الإعدادات</h2><div id="setL">${o('face', IC.face, 'الحل بـ Face ID', 'الأبليكاسيون كتسول على وجهك منين تحلها', sw(!!lock))}${o('link', IC.link, 'Google Sheet', !cfg.url ? 'ما مربوطاش' : oldSheet ? 'مربوطة، خاص Code.txt الجديد' : 'مربوطة')}${o('mail', IC.clock, 'تذكير كل صباح بالإيميل', 'مع 8 الصباح، غير إلا كان شي خلاص', sw(reminder))}${o('names', IC.doc, 'المعلومات ديال الوصل', 'سميتك، سمية السيد، والواتساب')}${o('holdDays', IC.warn, 'علامة «محجوزة»', 'كتبان من بعد ' + prefs.hold + ' أيام')}${o('backup', IC.save, 'النسخة الاحتياطية', 'خرج الداتا ففيشي، ولا رجعها')}</div><button type="button" class="btn grey" data-a="close">سد</button>`, () => {});
+}
+
+/* ---------- القفل بـ Face ID ---------- */
+let lock = load('cod.lock', null), hiddenAt = 0, asking = false;
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))), unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0)), rnd = n => crypto.getRandomValues(new Uint8Array(n));
+const hash = async (code, salt) => { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']); return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unb64(salt), iterations: 150000 }, k, 256)); };
+async function askFace(id) {
+  const r = await navigator.credentials.get({ publicKey: { challenge: rnd(32), allowCredentials: [{ type: 'public-key', id: unb64(id), transports: ['internal'] }], userVerification: 'required', timeout: 60000 } });
+  return !!r && (new Uint8Array(r.response.authenticatorData)[32] & 5) === 5;
+}
+function face() {
+  if (lock) return modal(`<h2>طفي Face ID؟</h2><p>الأبليكاسيون غتولي تحل بلا ما تسول على وجهك.</p><p class="err" id="fE"></p><div class="btns"><button class="btn go">طفيه</button><button type="button" class="btn grey" data-a="close">رجع</button></div>`, () => { lock = null; try { localStorage.removeItem('cod.lock'); } catch {} closeModal(); toast('Face ID طافي'); });
+  modal(`<h2>خدم Face ID</h2><p style="color:var(--soft)">ختار كود ديال الاحتياط. غتحتاجو غير إلا Face ID ما خدمش.</p><label>الكود (من 4 حتى 8 أرقام)<input id="fC" class="ltr" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><label>عاود نفس الكود<input id="fD" class="ltr" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><p class="err" id="fE"></p><div class="btns"><button class="btn go">${IC.face}خدم Face ID</button><button type="button" class="btn grey" data-a="close">رجع</button></div>`, async () => {
+    const c = digits($('fC').value), e = $('fE');
+    if (!/^\d{4,8}$/.test(c)) return e.textContent = 'الكود خاصو من 4 حتى 8 أرقام.';
+    if (c !== digits($('fD').value)) return e.textContent = 'الكودات ما متشابهينش.';
+    if (!window.PublicKeyCredential || !navigator.credentials?.create) return e.textContent = 'هاد التيليفون ولا المتصفح ما كيدعمش Face ID هنا.';
+    asking = true; e.textContent = '';
+    try {
+      const k = await navigator.credentials.create({ publicKey: { challenge: rnd(32), rp: { name: 'كوموندات أوريفلام' }, user: { id: rnd(16), name: 'كوموندات أوريفلام', displayName: 'كوموندات أوريفلام' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000 } });
+      const salt = b64(rnd(16)), l = { id: b64(k.rawId), salt, code: await hash(c, salt), bad: 0, until: 0 };
+      if (!store('cod.lock', l)) throw 0;
+      lock = l; closeModal(); toast('Face ID خدام. المرة الجاية غيسولك على وجهك');
+    } catch { if ($('fE')) $('fE').textContent = 'Face ID ما تخدمش. تأكد أنه مفعل فالتيليفون وعاود.'; }
+    asking = false; hiddenAt = 0;
+  });
+}
+function showLock() {
+  if (!lock || !$('lock').hidden) return;
+  $('lock').hidden = false; $('lkF').hidden = true; $('lkB').hidden = false; $('lkE').textContent = ''; $('lkI').value = '';
+  if (!$('cam').hidden) camClose(); document.activeElement?.blur?.();
+}
+const openLock = () => { $('lock').hidden = true; hiddenAt = 0; if (lock.bad) { lock.bad = 0; store('cod.lock', lock); } };
+async function unlock(quiet) {
+  if (asking || !lock) return; asking = true; $('lkE').textContent = '';
+  try { if (await askFace(lock.id)) openLock(); else throw 0; } catch { if (quiet !== true) $('lkE').textContent = 'Face ID ما خدمش. عاود، ولا دخل بالكود.'; }
+  asking = false;
+}
+$('lkF').onsubmit = async e => {
+  e.preventDefault(); const wait = Math.ceil((lock.until - Date.now()) / 60000);
+  if (wait > 0) return $('lkE').textContent = `بزاف ديال المحاولات. تسنى ${wait} دقايق.`;
+  const ok = await hash(digits($('lkI').value), lock.salt) === lock.code; $('lkI').value = '';
+  if (ok) return openLock();
+  lock.bad++; if (lock.bad >= 5) { lock.bad = 0; lock.until = Date.now() + 5 * 60000; } store('cod.lock', lock); $('lkE').textContent = 'الكود غالط.';
+};
+function linkSheet() {
+  modal(`<h2>ربط مع Google Sheet</h2><label>الرابط ديال Apps Script (كيسالي بـ <bdi dir="ltr">/exec</bdi>)<input id="sU" class="ltr" type="url" value="${esc(cfg.url)}" placeholder="https://script.google.com/…/exec" autocapitalize="off" autocomplete="off"></label>
+  <label>الكود السري (من 4 حتى 8 أرقام)<input id="sP" class="ltr" type="password" inputmode="numeric" maxlength="8" value="${esc(cfg.pin)}" autocomplete="off"></label>
+  <p style="font-size:14px;color:var(--soft)">أول مرة: الكود اللي كتبتي هو اللي غيبقى. فتيليفون آخر دخل نفس الرابط ونفس الكود.</p><p class="err" id="sE"></p>
+  <div class="btns"><button class="btn go" id="sB">ربط</button><button type="button" class="btn" data-a="close">رجع</button></div>`, async () => {
+    const url = $('sU').value.trim(), pin = $('sP').value.trim(), e = $('sE');
+    if (!/^https:\/\/script\.google\.com\/\S+\/exec$/.test(url)) return e.textContent = 'الرابط خاصو يبدا بـ https://script.google.com ويسالي بـ \u2066/exec\u2069';
+    if (!/^\d{4,8}$/.test(pin)) return e.textContent = 'الكود خاصو من 4 حتى 8 أرقام.';
+    const b = $('sB'); b.disabled = true; e.textContent = ''; b.textContent = 'كنجرب…';
+    try {
+      const r = await call(url, pin, []);
+      if (r.ok) {
+        const have = new Set(r.orders.map(o => o.id));
+        if (url !== cfg.url) try { for (const id of await photos('readonly', s => s.getAllKeys())) { const p = await photos('readonly', s => s.get(id)); if (p?.up) await photos('readwrite', s => s.put({ ...p, up: 0 })); } } catch {}
+        if (url !== cfg.url) for (const o of orders) if (!have.has(o.id) && !queue.some(q => q.id === o.id)) queue.push(o);
+        cfg = { url, pin }; store('cod.cfg', cfg); persist(); closeModal(); toast(r.created ? 'تربطات! حفظ الكود السري مزيان' : 'تربطات!'); render(); return sync();
+      }
+      e.textContent = r.error === 'pin' ? 'الكود السري غالط.' : r.error === 'locked' ? 'بزاف ديال المحاولات. تسنى 15 دقيقة.' : 'مشكل فالشيت: ' + (r.message || '');
+    } catch { e.textContent = 'ما وصلتش للشيت. شوف الكونيكسيون، والـDeploy واش مختار فيه Anyone.'; }
+    b.disabled = false; b.textContent = 'ربط';
+  });
+}
+
+/* ---------- القراية ديال التيكي ---------- */
+const CDN = 'https://cdn.jsdelivr.net/npm/';
+let ocrP, ocrChain = Promise.resolve();
+function ocr() {
+  return ocrP ||= (async () => {
+    ZXingWASM.setZXingModuleOverrides({ locateFile: f => CDN + 'zxing-wasm@3.1.4/dist/reader/' + f });
+    const w = await Tesseract.createWorker('eng', 1, { workerPath: CDN + 'tesseract.js@7.0.0/dist/worker.min.js', corePath: CDN + 'tesseract.js-core@7.0.0', langPath: CDN + '@tesseract.js-data/eng@1.0.0/4.0.0_best_int' });
+    await w.setParameters({ tessedit_pageseg_mode: '7', user_defined_dpi: '200' });
+    return w;
+  })().catch(e => { ocrP = null; throw e; });
+}
+const text = c => (ocrChain = ocrChain.catch(() => {}).then(async () => (await (await ocr()).recognize(c)).data.text.trim()));
+const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; };
+async function findCode(src, W, H, widths) {
+  ZXingWASM.setZXingModuleOverrides({ locateFile: f => CDN + 'zxing-wasm@3.1.4/dist/reader/' + f });
+  let bar = null;
+  for (const s of widths) {
+    const k = Math.min(1, s / Math.max(W, H)), c = canvas(W * k, H * k), x = c.getContext('2d', { willReadFrequently: true });
+    x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height);
+    const r = (await ZXingWASM.readBarcodes(x.getImageData(0, 0, c.width, c.height), { formats: ['QRCode', 'Code128'], tryHarder: true, maxNumberOfSymbols: 4 })).filter(a => a.isValid && a.text.trim());
+    const q = r.find(a => a.format === 'QRCode');
+    if (q) { const p = n => ({ x: q.position[n].x / k, y: q.position[n].y / k }); return { code: q.text.trim(), A: p('topLeft'), B: p('topRight'), D: p('bottomLeft') }; }
+    bar ||= r[0] && { code: r[0].text.trim() };
+    if (k === 1) break;
+  }
+  return bar;
+}
+/* الـQR كيعطينا البلاصة والقياس: منو كنحسبو فين كاين COD وفين كاينة السمية */
+const at = (g, u, v) => ({ x: g.A.x + (g.B.x - g.A.x) * u + (g.D.x - g.A.x) * v, y: g.A.y + (g.B.y - g.A.y) * u + (g.D.y - g.A.y) * v });
+function crop(src, g, [x0, y0, x1, y1], S) {
+  const c = canvas((x1 - x0) * S, (y1 - y0) * S), x = c.getContext('2d', { willReadFrequently: true });
+  const a = g.B.x - g.A.x, b = g.B.y - g.A.y, e = g.D.x - g.A.x, f = g.D.y - g.A.y, t = a * f - e * b;
+  const ia = f / t, ib = -b / t, ie = -e / t, jf = a / t;
+  x.fillStyle = '#888'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high';
+  x.setTransform(S * ia, S * ib, S * ie, S * jf, S * (-(ia * g.A.x + ie * g.A.y) - x0), S * (-(ib * g.A.x + jf * g.A.y) - y0));
+  x.drawImage(src, 0, 0); return c;
+}
+const COD = [-.5, -1.37, 1.12, -.95], NAME = [-3.6, -.1, -2.08, .66];
+function clean(src) {
+  const invert = true;
+  const c = canvas(src.width, src.height), x = c.getContext('2d'), W = c.width, H = c.height;
+  x.drawImage(src, 0, 0); const d = x.getImageData(0, 0, W, H), p = d.data, g = new Float32Array(W * H), hist = new Uint32Array(256);
+  for (let i = 0; i < g.length; i++) { const v = .3 * p[i * 4] + .59 * p[i * 4 + 1] + .11 * p[i * 4 + 2]; g[i] = invert ? 255 - v : v; hist[g[i] | 0]++; }
+  const pc = q => { let n = 0; for (let i = 0; i < 256; i++) if ((n += hist[i]) >= q * g.length) return i; return 255; };
+  const lo = pc(.02), hi = Math.max(lo + 20, pc(.6));
+  for (let i = 0; i < g.length; i++) g[i] = Math.max(0, Math.min(255, (g[i] - lo) / (hi - lo) * 255));
+  if (invert) { /* مسح الخطوط الطوال ديال الطباعة */
+    const bad = []; for (let j = 0; j < W; j++) { let n = 0; for (let i = 0; i < H; i++) if (g[i * W + j] < 215) n++; bad[j] = n > H * .85; }
+    for (let j = 0; j < W; j++) if (bad[j]) { let a = j - 1, b = j; while (b < W && bad[b]) b++; const l = Math.max(0, a - 1), r = Math.min(W - 1, b + 1); for (let i = 0; i < H; i++) for (let k = j; k < b; k++) g[i * W + k] = Math.min(255, Math.max(a < 0 ? 255 : g[i * W + l], b >= W ? 255 : g[i * W + r])); j = b; }
+  }
+  for (let i = 0; i < g.length; i++) p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = g[i];
+  x.putImageData(d, 0, 0); return c;
+}
+function parse(t) {
+  const m = t.match(/[:;]\s*([\dOoIl][\dOoIl.,]*)/) || t.match(/^\W*\w{3}\W+(\d[\d.,]*)/);
+  if (!m) return NaN;
+  let s = m[1].replace(/[Oo]/g, '0').replace(/[Il]/g, '1').replace(/[.,]+$/, '');
+  if (/^\d{1,3}([.,]\d{3})+([.,]\d{1,2})?$/.test(s)) s = s.replace(/[.,](?=\d{3})/g, '');
+  return num(s);
+}
+async function price(src, g) {
+  const r = []; for (const S of [250, 160]) r.push(parse(await text(clean(crop(src, g, COD, S)))));
+  const ok = r[0] > 0 && r[0] === r[1];
+  return { price: r[0] > 0 ? r[0] : r[1] > 0 ? r[1] : NaN, sure: ok };
+}
+/* السمية: كنقراو البلاصة كاملة من Name حتى Address، حيت تقدر تكون على جوج سطور */
+function cleanName(src, r) {
+  const x = src.getContext('2d'), W = src.width, H = src.height, d = x.getImageData(0, 0, W, H), p = d.data; let g = new Float32Array(W * H);
+  for (let i = 0; i < g.length; i++) g[i] = .3 * p[i * 4] + .59 * p[i * 4 + 1] + .11 * p[i * 4 + 2];
+  const s = Float32Array.from(g).sort(), hi = s[s.length * .7 | 0], lo = s[s.length * .03 | 0];
+  let e = 0; for (; e < W * .5; e++) { let n = 0; for (let i = 0; i < H; i++) if (g[i * W + e] > hi * .86) n++; if (n > H * .6) break; }
+  if (e >= W * .5) e = -2;
+  const pass = (a, f) => { const o = new Float32Array(a.length); for (let i = 0; i < H; i++) for (let k = 0; k < W; k++) { let m = a[i * W + k]; for (let t = -r; t <= r; t++) m = f(m, a[i * W + Math.min(W - 1, Math.max(0, k + t))]); o[i * W + k] = m; } return o; };
+  if (r) g = pass(pass(g, Math.min), Math.max);
+  for (let i = 0; i < g.length; i++) p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = i % W <= e + 1 ? 255 : (g[i] - lo) / Math.max(10, hi * .95 - lo) * 255;
+  x.putImageData(d, 0, 0);
+  /* واش الكتابة لاصقة فالجنب، يعني الحرف اللول مقطوع فالطباعة؟ */
+  let edge = 0; if (e > 0) for (let i = Math.round(H * .3); i < H * .7; i++) for (let k = e + 2; k < e + 2 + W * .035; k++) if (p[(i * W + k) * 4] < 110) { edge++; break; }
+  const c = canvas(W + 40, H + 40), y = c.getContext('2d'); c.cutOff = edge > H * .035; y.fillStyle = '#fff'; y.fillRect(0, 0, c.width, c.height); y.drawImage(src, 20, 20); return c;
+}
+const FIRST = 'Abdelaziz Abdelhak Abdelilah Abdelkader Abdellah Abderrahim Abderrahman Abdessamad Achraf Adam Adil Ahlam Ahmed Aicha Aida Ali Amal Amina Amine Anas Asmae Assia Ayoub Aziz Aziza Badr Bahija Basma Bouchra Brahim Btissam Chaimae Chaima Dounia Driss Fadwa Farah Farid Farida Fatiha Fatima Fatine Firdaous Fouad Ghita Ghizlane Habiba Hafida Hafsa Hajar Hakima Halima Hamid Hamza Hanae Hanane Hasnae Hassan Hassna Hayat Hicham Hind Houda Hussein Ibrahim Ibtissam Ihssane Ikram Ilham Ilyas Imane Ismail Jalila Jamal Jamila Jihane Kaoutar Karim Karima Kawtar Kenza Khadija Khalid Laila Lamia Latifa Leila Loubna Maha Malak Malika Manal Mariam Maryam Meryem Mehdi Mina Mohamed Mohammed Mounia Mounir Mustapha Mouna Nabila Nabil Nada Nadia Naima Najat Najwa Nawal Nezha Nisrine Noura Nora Omar Othmane Ouafae Oumaima Rabia Rachid Rachida Rahma Rajae Rania Rayhana Reda Rihab Rim Safae Said Saida Sakina Salma Samia Samir Samira Sana Sanae Sara Siham Simohamed Soukaina Soumia Souad Touria Wafae Warda Wiam Widad Yasmine Yassine Youness Youssef Zahra Zakaria Zineb Zohra Zoubida'.split(' ');
+function dist(a, b) { let d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(d[j] + 1, n[j - 1] + 1, d[j - 1] + (a[i - 1] !== b[j - 1])); d = n; } return d[b.length]; }
+/* السمية كتبقى كيما مكتوبة. غير إلا كان الحرف اللول مقطوع فالطباعة كنكملوه */
+function fixCut(t) {
+  const w = t.split(' '), a = w[0].toLowerCase(); if (a.length < 4 || FIRST.some(n => n.toLowerCase() === a)) return t;
+  const hit = FIRST.filter(n => { n = n.toLowerCase(); return n.length > 3 && (a === n.slice(1) || a.slice(1) === n.slice(1)); });
+  if (hit.length === 1) w[0] = hit[0];
+  return w.join(' ');
+}
+const slant = (c, a) => { const n = canvas(c.width, c.height), x = n.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, n.width, n.height); x.setTransform(1, a, 0, 1, 0, -a * c.width / 2); x.drawImage(c, 0, 0); return n; };
+const inkRows = c => { const W = c.width, H = c.height, d = c.getContext('2d').getImageData(0, 0, W, H).data, r = new Float32Array(H); for (let i = 0; i < H; i++) for (let k = 0; k < W; k++) r[i] += Math.max(0, 170 - d[(i * W + k) * 4]) / 170; return r; };
+function strip(c, y0, y1) { const q = canvas(c.width, y1 - y0 + 16), x = q.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, q.width, q.height); x.drawImage(c, 0, 8 - y0); return q; }
+/* كنقادو الكتابة، كنقسموها سطور، وكنلقاو السمية بين Name و Address: سطر واحد ولا جوج */
+async function nameRows(src, g, w) {
+  const S = 200, b = cleanName(crop(src, g, NAME, S), 0); let best = -1, a = 0;
+  for (let t = -.14; t < .141; t += .01) { const r = inkRows(slant(b, t)); let v = 0; for (let i = 1; i < r.length; i++) v += (r[i] - r[i - 1]) ** 2; if (v > best) { best = v; a = t; } }
+  const n = slant(b, a), r = inkRows(n), rows = []; let st = -1;
+  for (let i = 0; i <= r.length; i++) { const on = i < r.length && r[i] > 2.2; if (on && st < 0) st = i; if (!on && st >= 0) { if (i - st > 8) rows.push([st, i]); st = -1; } }
+  let end = -1;
+  for (let i = rows.length - 1; i > 0 && end < 0; i--) if (/d{1,2}r|dre|ress|عنو/i.test((await w.recognize(strip(n, ...rows[i]))).data.text)) end = i;
+  const u = y => (y - 20) / S;
+  if (end < 1) { const l = rows.filter(x => u(x[0]) > .24 && u(x[0]) < .4); return { a, rows: l.slice(0, 1).map(x => x.map(u)) }; }
+  const two = u(rows[end][0]) - u(rows[end - 1][0]) < .19 && end > 1;
+  return { a, rows: rows.slice(two ? end - 2 : end - 1, end).map(x => x.map(u)) };
+}
+let arP;
+const arabic = () => arP ||= Tesseract.createWorker('ara', 1, { workerPath: CDN + 'tesseract.js@7.0.0/dist/worker.min.js', corePath: CDN + 'tesseract.js-core@7.0.0', langPath: CDN + '@tesseract.js-data/ara@1.0.0/4.0.0_best_int' }).then(async w => { await w.setParameters({ tessedit_pageseg_mode: '7', user_defined_dpi: '200' }); return w; }).catch(e => { arP = null; throw e; });
+async function name(src, g) {
+  const w = await ocr(), { a, rows } = await nameRows(src, g, w), votes = rows.map(() => new Map()), out = []; let cutOff = 0;
+  const lineAt = (c, S, [y0, y1]) => strip(c, Math.round(y0 * S + 20 - S * .025), Math.round(y1 * S + 20 + S * .035));
+  for (const [S, r] of [[260, 2], [340, 3], [300, 2], [200, 1], [150, 0], [260, 0]]) {
+    const b = cleanName(crop(src, g, NAME, S), r), c = slant(b, a); cutOff += !!b.cutOff;
+    for (let i = 0; i < rows.length; i++) {
+      const d = (await w.recognize(lineAt(c, S, rows[i]))).data, t = d.text.split('\n')[0].replace(/[^\p{L}\s'-]/gu, '').replace(/\s+/g, ' ').replace(/^[\s'-]+|[\s'-]+$/g, '').replace(/^(\S )+(?=\S{3})/, '');
+      if (t.length < 2) continue;
+      const v = votes[i].get(t) || { n: 0, c: 0 }; v.n++; v.c += d.confidence; votes[i].set(t, v);
+    }
+  }
+  for (let i = 0; i < rows.length; i++) {
+    const best = [...votes[i]].sort((p, q) => q[1].c + q[1].n * 12 - p[1].c - p[1].n * 12)[0]; let t = best ? best[0] : '';
+    if (!best || (best[1].n < 2 && best[1].c < 60)) {
+      try {
+        const c = slant(cleanName(crop(src, g, NAME, 260), 0), a), aw = await arabic(), d = (await aw.recognize(lineAt(c, 260, rows[i]))).data, ar = d.text.split('\n')[0].replace(/[^\u0621-\u064a\s]/g, '').replace(/\s+/g, ' ').trim();
+        if (ar.length > 3 && d.confidence > Math.max(45, best ? best[1].c : 0)) t = ar;
+      } catch {}
+    }
+    if (t) out.push(!i && cutOff > 3 ? fixCut(t) : t);
+  }
+  return out.join(' ').slice(0, 80);
+}
+/* التيكي كاملة، مقادة، باش تتخزن مع الكود */
+function labelPhoto(src, g) {
+  let y1 = 5.4; const W = src.width, H = src.height, inside = v => { const p = at(g, -1, v); return p.x > 0 && p.y > 0 && p.x < W && p.y < H; };
+  while (y1 > 1.2 && !inside(y1)) y1 -= .2;
+  return crop(src, g, [-3.6, -1.6, 1.6, y1], Math.min(180, Math.max(110, Math.hypot(g.B.x - g.A.x, g.B.y - g.A.y)))).toDataURL('image/jpeg', .72);
+}
+const picture = (src, g) => crop(src, g, COD, 210).toDataURL('image/jpeg', .75);
+const thumb = c => { const k = 200 / Math.max(c.width, c.height), t = canvas(c.width * k, c.height * k); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height); return t.toDataURL('image/jpeg', .7); };
+let ocrJob = Promise.resolve();
+const job = f => (ocrJob = ocrJob.catch(() => {}).then(f));
+const readPhoto = file => job(() => readPhoto1(file)), readList = file => job(() => readList1(file));
+async function readPhoto1(file) {
+  const u = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = u; await im.decode();
+    const k = Math.min(1, 3200 / Math.max(im.naturalWidth, im.naturalHeight)), c = canvas(im.naturalWidth * k, im.naturalHeight * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const g = await findCode(c, c.width, c.height, [1600, 1000, 2400, 700, 3200]);
+    const no = why => ({ reject: why, thumb: thumb(c) });
+    if (!g) return no('الكود ما واضحش وما تقراش.');
+    if (known(g.code)) return { code: g.code, dup: true };
+    if (!g.A) return no('الـQR ما واضحش، وبلا بيه ما كنلقاش الثمن.');
+    let q; try { await ocr(); q = await price(c, g); } catch { return { reject: 'القراية ما تحملاتش. شوف الكونيكسيون وعاود.', title: 'مشكل فالكونيكسيون', thumb: thumb(c) }; }
+    if (!(q.price > 0)) return no('الكود تقرا، ولكن الثمن (COD) ما واضحش.');
+    const out = { code: g.code, img: picture(c, g), price: q.price, sure: q.sure, name: '', photo: labelPhoto(c, g) };
+    try { out.name = await name(c, g); } catch {}
+    return out;
+  } finally { URL.revokeObjectURL(u); }
+}
+
+/* ---------- الزيادة ---------- */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const known = code => orders.find(o => o.code === code && o.status !== 'returned') || orders.find(o => o.code === code);
+let dups = [];
+const addDup = code => { if (!dups.includes(code)) dups.push(code); drawDups(); };
+const line1 = o => { const v = verdict(o.code); return `<div class="res ${v.k}"><span class="mid"><b><bdi class="n">${esc(o.code)}</bdi></b><small class="say">${esc(v.say)}</small><small>${[o.name ? `<bdi>${esc(o.name)}</bdi>` : '', esc(v.sub)].filter(Boolean).join(' · ')}</small></span><span class="amt"><b class="n">${money(o.price)}</b></span></div>`; };
+function drawDups() {
+  dups = dups.filter(known);
+  $('dups').innerHTML = dups.map(known).map(o => `<div class="dup"><h3>${IC.warn}هادي ديجا كاينة، ما تعاوداتش</h3>${line1(o)}<div class="btns"><button class="btn" data-a="edit" data-id="${esc(o.id)}">${IC.pen}موديفي</button><button class="btn grey" data-a="undup" data-code="${esc(o.code)}">خليها كيما هي</button></div></div>`).join('');
+}
+function showDup(o) {
+  const v = verdict(o.code), h = got(o), f = [['السمية', o.name ? `<bdi>${esc(o.name)}</bdi>` : ''], ['الثمن', money(o.price) + ' درهم'], ['خديتي', h ? money(h) + ' درهم' : ''], ['الباقي', left(o) > 0 ? money(left(o)) + ' درهم' : ''], ['نهار الخلاص', full(o.dueOn)], ['تزادت', full(o.scannedOn)]].filter(x => x[1]);
+  modal(`<h2 class="dupT">${IC.warn}هادي ديجا كاينة</h2><img class="photo" id="dI" alt="تصويرة التيكي" data-a="zoom" hidden><div class="sum1"><div class="res ${v.k}"><span class="mid"><b><bdi class="n">${esc(o.code)}</bdi></b><small class="say">${esc(v.say)}</small></span></div></div><div class="facts">${f.map(([a, b]) => `<p><span>${a}</span><b>${b}</b></p>`).join('')}</div><p>واش بغيتي تبدل فيها شي حاجة؟</p><div class="btns"><button type="button" class="btn go" data-a="edit" data-id="${esc(o.id)}">${IC.pen}موديفي</button><button type="button" class="btn grey" data-a="close">خليها كيما هي</button></div>`, () => {});
+  const i = $('dI'); photoOf(o.id, o.photo).then(u => { if (u) { i.src = u; i.hidden = false; } });
+}
+const saveDrafts = () => store('cod.drafts', drafts.filter(d => !d.busy).map(({ busy, ...d }) => d));
+function addDraft(d = {}) {
+  const { photo, ...v } = d, x = { id: uid(), code: '', name: '', price: '', note: '', sure: true, img: '', busy: false, ...v };
+  if (photo) keepPhoto(x.id, photo);
+  drafts.push(x); totals(); return x;
+}
+function problem(d) {
+  if (d.busy) return 'كنقرا التصويرة…';
+  if (d.code && known(d.code)) return 'هاد الكود ديجا مسجل، مسحو من هنا.';
+  if (d.code && drafts.some(x => x !== d && x.code === d.code)) return 'هاد الكود مكرر.';
+  if (!d.code || !(num(d.price) > 0)) return d.note || 'كمل الكود والثمن.';
+  return d.sure ? '' : 'شوف الثمن مزيان، ما متأكدش منو.';
+}
+function totals() {
+  $('drafts').hidden = $('st2').hidden = !drafts.length;
+  $('drafts').innerHTML = drafts.map(d => { const s = problem(d); return `<div class="row ${s && !d.busy ? 'back' : ''}"><button class="open" data-a="draft" data-id="${esc(d.id)}" ${d.busy ? 'disabled' : ''}><span class="box">${s && !d.busy ? IC.warn : IC.box}</span><span class="mid"><b><bdi class="n">${esc(d.code || '…')}</bdi></b>${d.name ? `<small><bdi>${esc(d.name)}</bdi></small>` : ''}${s ? `<small class="${d.busy ? '' : 'red'}">${esc(s)}</small>` : ''}</span><span class="amt" style="text-decoration:none"><b class="n" style="text-decoration:none;color:inherit">${num(d.price) > 0 ? money(num(d.price)) : ''}</b>${d.img ? `<img class="strip" alt="الثمن كيما فالتيكي" src="${esc(d.img)}">` : ''}</span></button></div>`; }).reverse().join('');
+  const l = drafts.map(d => ({ price: num(d.price) || 0 }));
+  $('dueBox').hidden = !drafts.length; $('totN').textContent = cmd(drafts.length); $('totP').textContent = money(sum(l)) + ' DH';
+  $('dueOn').value = dueOn; $('dueOn').min = today();
+  $('chips').innerHTML = [0, 1, 2, 3, 4, 5].map(n => `<button data-a="due" data-v="${plus(n)}" aria-pressed="${plus(n) === dueOn}">${n < 2 ? ['اليوم', 'غدا'][n] : DAYS[toDate(plus(n)).getDay()] + ' ' + dm(plus(n))}</button>`).join('');
+  $('saveB').textContent = dueOn ? 'سجل لـ' + full(dueOn) : 'سجل'; $('saveB').disabled = drafts.some(d => d.busy); $('saveErr').textContent = '';
+  saveDrafts();
+}
+function saveAll() {
+  if (!dueOn) return $('saveErr').textContent = 'ختار النهار.';
+  const bad = drafts.filter(d => !d.code || !(num(d.price) > 0) || known(d.code) || drafts.some(x => x !== d && x.code === d.code));
+  if (bad.length) { $('saveErr').textContent = cmd(bad.length) + ' خاصها تصلح: برك عليها فاللائحة.'; return; }
+  const l = drafts.map(d => ({ id: d.id, code: d.code, name: d.name.trim(), price: num(d.price), scannedOn: today(), dueOn, status: 'pending', paidOn: '', pays: '', note: d.memo || '', liv: '' }));
+  drafts = []; dups = []; $('rejects').innerHTML = ''; $('prog').hidden = true; saveDrafts(); $('addS').hidden = true; tab = 'home'; folds.set(dueOn, true); const d = dueOn;
+  put(l); scrollTo(0, 0); slip(idsOf(d));
+}
+/* تصويرة ما واضحاش: ما كتقبلش وما كتدخلش فالحساب */
+function reject(r) {
+  const e = document.createElement('div'); e.className = 'rej';
+  e.innerHTML = `${r.thumb ? `<img alt="" src="${esc(r.thumb)}">` : ''}<div><h3>${esc(r.title || 'التصويرة ما واضحاش')}</h3><p>${esc(r.reject)}</p><button data-a="retake">عاود صورها</button><button class="x" data-a="unrej">حيد</button></div>`;
+  $('rejects').append(e); navigator.vibrate?.([80, 60, 80]); $('addS').scrollTo({ top: 0 });
+}
+async function takePhotos(fs) {
+  const jobs = fs.map(f => [f, addDraft({ busy: true })]), many = fs.length > 1; let i = 0, ok = 0, no = 0, dup = 0;
+  for (const [f, d] of jobs) {
+    i++; if (many) { $('prog').hidden = false; $('prog').textContent = `كنقرا التصويرة ${i} من ${fs.length}…`; }
+    let r; try { r = await readPhoto(f); } catch { r = window.ZXingWASM ? { reject: 'هاد التصويرة ما تحلاتش.' } : { title: 'القراية ما تحملاتش', reject: 'شوف الكونيكسيون، سد الأبليكاسيون وعاود حلها.' }; }
+    if (!drafts.includes(d)) continue;
+    if (r.reject) { drafts = drafts.filter(x => x !== d); reject(r); no++; totals(); continue; }
+    if (r.dup) { drafts = drafts.filter(x => x !== d); addDup(r.code); dup++; totals(); continue; }
+    if (known(r.code) || drafts.some(x => x !== d && x.code === r.code)) { drafts = drafts.filter(x => x !== d); dup++; totals(); if (!many) toast('هاد الكود راه فاللائحة ديال دابا'); continue; }
+    ok++;
+    const { photo, ...v } = r; Object.assign(d, v, { busy: false }); keepPhoto(d.id, photo); totals();
+  }
+  if (many) $('prog').textContent = `تزادو ${ok} من ${fs.length}` + (dup ? `، ${dup} ديجا كاينة` : '') + (no ? `، ${no} ما واضحاش خاصها تتعاود` : '');
+}
+let redo = null;
+$('files').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; takePhotos(fs); };
+$('retake').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) { redo?.remove(); redo = null; takePhotos(fs); } };
+$('dueOn').onchange = e => { dueOn = e.target.value; totals(); };
+
+/* ---------- السكانير ---------- */
+let stream = null, live = 0, ac, torchOn = false;
+const say = (t, c = '') => { $('msg').textContent = t; $('msg').className = c; };
+const camCount = () => { $('camN').innerHTML = `<b class="n">${money(sum(drafts.map(d => ({ price: num(d.price) || 0 }))))} DH</b>${cmd(drafts.length)}`; };
+function beep() { try { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 1100; g.gain.value = .15; o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .12); } catch {} navigator.vibrate?.(80); }
+async function camOpen() {
+  try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch {}
+  $('cam').hidden = false; camCount(); say('كنحل الكاميرا…'); const me = ++live;
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    if (me !== live) return s.getTracks().forEach(t => t.stop());
+    stream = s; $('video').srcObject = s; await $('video').play();
+    torchOn = false; $('torch').setAttribute('aria-pressed', 'false'); $('torch').hidden = !s.getVideoTracks()[0].getCapabilities?.().torch;
+  } catch { if (me === live) { camClose(); toast('الكاميرا ما تحلاتش. عطيها الإذن، ولا خدم بالكاليري.'); } return; }
+  say('كنوجد القراية…');
+  try { await ocr(); } catch { if (me === live) say('القراية ما تحملاتش. شوف الكونيكسيون وعاود حل السكاني.', 'warn'); return; }
+  if (me === live) loop(me);
+}
+function camClose() { live++; stream?.getTracks().forEach(t => t.stop()); stream = null; $('video').srcObject = null; $('cam').hidden = true; totals(); }
+async function loop(me) {
+  const v = $('video'); let cur = '', tries = 0, reads = [], hold = 0, done = '', seen = Date.now();
+  const idle = 'وجه الكاميرا للتيكي كاملة'; say(idle);
+  while (me === live) {
+    await new Promise(r => setTimeout(r, 90));
+    if (me !== live || !v.videoWidth || v.paused) continue;
+    try {
+      const c = canvas(v.videoWidth, v.videoHeight); c.getContext('2d').drawImage(v, 0, 0);
+      const g = await findCode(c, c.width, c.height, [1280]); if (me !== live) return;
+      if (!g) { if (Date.now() > hold) Date.now() - seen > 4000 ? say('الكود ما واضحش، ما تقبلش. قرب، ثبت التيليفون وزيد الضو', 'warn') : say(idle); continue; }
+      seen = Date.now();
+      if (g.code === done) continue;
+      const old = known(g.code);
+      if (old) { if (!dups.includes(g.code)) navigator.vibrate?.([60, 50, 60]); addDup(g.code); say(`\u2066${g.code}\u2069 ديجا كاينة: ${verdict(g.code).say}`, 'warn'); hold = Date.now() + 2500; continue; }
+      if (drafts.some(d => d.code === g.code)) { say(`\u2066${g.code}\u2069 راها فاللائحة ديال دابا`, 'warn'); hold = Date.now() + 1500; continue; }
+      if (g.code !== cur) { cur = g.code; tries = 0; reads = []; }
+      if (!g.A) { if (Date.now() > hold) say('خلي الـQR والـCOD يبانو بجوج'); continue; }
+      const inside = [[COD[0], COD[1]], [COD[2], COD[1]], [COD[0], COD[3]]].every(([a, b]) => { const p = at(g, a, b); return p.x > 0 && p.y > 0 && p.x < c.width && p.y < c.height; });
+      if (!inside) { say('بعد شوية باش يبان الثمن الفوق'); continue; }
+      if (Math.hypot(g.B.x - g.A.x, g.B.y - g.A.y) < 110) { say('قرب شوية'); continue; }
+      say('كنقرا ' + g.code + '…'); tries++;
+      const p = await job(() => price(c, g));
+      if (me !== live) return;
+      if (p.price > 0) reads.push(p.price);
+      const twice = p.price > 0 && reads.filter(x => x === p.price).length >= 2;
+      if (!(p.sure && twice) && tries < 5) continue;
+      if (!(p.price > 0)) { navigator.vibrate?.([80, 60, 80]); say('الثمن ما واضحش، ما تقبلاتش. قرب وعاود', 'warn'); hold = Date.now() + 1500; tries = 0; reads = []; continue; }
+      let nm = ''; try { nm = await job(() => name(c, g)); } catch {}
+      if (me !== live) return;
+      addDraft({ code: g.code, price: p.price, sure: p.sure && twice, name: nm, img: picture(c, g), photo: labelPhoto(c, g) });
+      done = g.code; beep(); camCount(); say(`\u2066${g.code}\u2069: ${money(p.price)} درهم`, 'good'); hold = Date.now() + 2200;
+    } catch { if (Date.now() > hold) say('كاين مشكل فالقراية. شوف الكونيكسيون.', 'warn'); }
+  }
+}
+
+/* ---------- التشيك: واش تخلصات قبل Delivered ---------- */
+let checks = [];
+function verdict(code) {
+  const l = orders.filter(o => o.code === code), o = l.find(x => x.status !== 'returned') || l[0], t = today();
+  if (!o) return { k: 'none', w: 4, say: 'ما مسجلاش فالأبليكاسيون', sub: 'ما عندي حتى معلومة على فلوسها' };
+  const h = got(o), part = h > 0 ? ` (خديتي ${money(h)} من ${money(o.price)})` : '';
+  if (o.status === 'paid') return { o, k: 'paid', w: 0, say: o.liv ? 'خالصة، ومطلعة ليفري' : 'خديتي فلوسها، تقدر تطلعها ليفري', sub: 'تخلصات ' + full(o.paidOn) + (o.liv ? '، ليفري ' + full(o.liv) : '') };
+  if (o.status === 'returned') return { o, k: 'none', w: 5, say: 'مسجلة روتور', sub: '' };
+  if (o.dueOn < t) return { o, k: 'late', w: 1, say: 'معطلة، مازال ما خديتي فلوسها' + part, sub: 'كان الموعد ' + full(o.dueOn) };
+  if (o.dueOn === t) return { o, k: 'today', w: 2, say: 'خاصك تاخد فلوسها اليوم' + part, sub: '' };
+  return { o, k: 'wait', w: 3, say: 'مازال ما تخلصات' + part, sub: 'الموعد ' + full(o.dueOn) };
+}
+const toLiv = () => orders.filter(o => o.status === 'paid' && !o.liv);
+function livList() {
+  const l = toLiv(); if (!l.length) return '';
+  return `<h2 class="sec">خالصين ومازال ما طلعو ليفري (${l.length})</h2><section class="g">${l.slice(0, 100).map(o => `<div class="lv"><span class="mid"><b><bdi class="n">${esc(o.code)}</bdi></b><small>${o.name ? `<bdi>${esc(o.name)}</bdi> · ` : ''}تخلصات ${full(o.paidOn)}</small></span><button class="btn" data-a="liv" data-id="${esc(o.id)}">طلعتها</button></div>`).join('')}<div class="acts"><button class="btn" style="grid-column:1/-1" data-a="livAll">${IC.ok}طلعتهم كاملين</button></div></section>`;
+}
+function checkList() {
+  if (!checks.length) return '';
+  const l = checks.map(c => ({ ...c, v: verdict(c.code) })).sort((a, b) => a.v.w - b.v.w), ok = l.filter(x => x.v.k === 'paid'), owe = l.filter(x => x.v.o && x.v.o.status === 'pending');
+  return `<div class="stats"><div><span>${IC.ok}تقدر تطلعهم ليفري</span><b>${ok.length} من ${l.length}</b></div><div ${owe.length ? 'class="late"' : ''}><span>${IC.warn}مازال عندو</span><b>${money(sumLeft(owe.map(x => x.v.o)))}</b></div></div>
+  <section class="g" style="margin-top:12px">${l.map(({ code, name: nm, sure, v }) => `<button class="res ${v.k}" ${v.o ? `data-a="edit" data-id="${esc(v.o.id)}"` : `data-a="ckAdd" data-code="${esc(code)}" data-name="${esc(nm)}"`}><span class="box">${v.k === 'paid' ? IC.ok : v.k === 'none' ? IC.box : v.k === 'wait' ? IC.cal : v.k === 'today' ? IC.cash : IC.warn}</span><span class="mid"><b><bdi class="n">${esc(code)}</bdi></b><small class="say">${esc(v.say)}</small><small>${[v.o?.name || nm ? `<bdi>${esc(v.o?.name || nm)}</bdi>` : '', esc(v.sub), sure ? '' : 'تأكد من الكود مع السكرين', v.o ? '' : 'برك باش تزيدها'].filter(Boolean).join(' · ')}</small></span>${v.o ? `<span class="amt"><b class="n">${money(v.k === 'paid' ? v.o.price : left(v.o))}</b></span>` : ''}</button>`).join('')}</section>
+  ${ok.some(x => !x.v.o.liv) ? `<button class="btn go" style="width:100%;margin-bottom:8px" data-a="ckLiv">${IC.ok}علم على الخالصين: طلعتهم ليفري</button>` : ''}<div class="btns">${ok.length ? `<button class="btn" data-a="ckCopy">نسخ الكودات الخالصين (${ok.length})</button>` : ''}<button class="btn grey" data-a="ckClear">مسح النتيجة</button></div>`;
+}
+const digits = t => t.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632);
+/* كنقراو اللائحة جوج مرات: الكود اللي ما تعاودش بنفس الأرقام كنبهو عليه */
+async function readList1(file) {
+  const u = URL.createObjectURL(file), found = new Map();
+  try {
+    const im = new Image(); im.src = u; await im.decode(); const w = await ocr();
+    await w.setParameters({ tessedit_pageseg_mode: '6' });
+    try {
+      for (const W of [1200, 1500]) {
+        const k = Math.min(W / im.naturalWidth, 9000 / im.naturalHeight), H = im.naturalHeight * k, seen = new Set();
+        for (let y = 0; y < H; y += 2200) {
+          const c = canvas(im.naturalWidth * k, Math.min(2400, H - y)), x = c.getContext('2d'); if (c.height < 40) break;
+          x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, -y, im.naturalWidth * k, H);
+          const d = x.getImageData(0, 0, c.width, c.height), p = d.data; for (let i = 0; i < p.length; i += 4) { const v = Math.max(0, Math.min(255, (p[i + 2] - 130) * 2.04)); p[i] = p[i + 1] = p[i + 2] = v; } x.putImageData(d, 0, 0);
+          const l = (await w.recognize(c)).data.text.split('\n').map(t => t.trim()).filter(Boolean);
+          l.forEach((t, i) => { for (const m of t.matchAll(/(?:^|\D)([1-9]\d{9})(?!\d)/g)) {
+            const k1 = m[1]; if (seen.has(k1)) continue; seen.add(k1); const f = found.get(k1) || { code: k1, name: '', n: 0 }; f.n++;
+            const a = (l[i + 1] || '').match(/^(.*?)\d{4}\s*\D\s*\d{2}/); if (a && !f.name) f.name = a[1].replace(/[^\p{L}\s'-]/gu, ' ').trim().split(/\s+/).filter(z => z.length > 2).join(' ').slice(0, 60);
+            found.set(k1, f);
+          } });
+        }
+      }
+    } finally { await w.setParameters({ tessedit_pageseg_mode: '7' }); }
+  } finally { URL.revokeObjectURL(u); }
+  return [...found.values()].map(f => ({ code: f.code, name: f.name, sure: f.n > 1 }));
+}
+const addChecks = l => { for (const c of l) { const o = checks.find(x => x.code === c.code); if (!o) checks.push(c); else o.sure ||= c.sure; } };
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'ckF') return;
+  const fs = [...e.target.files], say = t => { const m = $('ckM'); if (m) m.textContent = t; }; e.target.value = ''; checks = []; let bad = 0, broke = false; render();
+  for (let i = 0; i < fs.length; i++) { say(`كنقرا السكرين ${i + 1} من ${fs.length}…`); try { const l = await readList(fs[i]); if (!l.length) bad++; addChecks(l); } catch { broke = true; } if (tab === 'check') render(); }
+  say(broke ? 'القراية ما تحملاتش. شوف الكونيكسيون وعاود.' : !checks.length ? 'ما لقيت حتى كود فهاد السكرين. عطيني سكرين واضح ديال اللائحة.' : `لقيت ${checks.length === 1 ? 'كود واحد' : checks.length + ' كودات'}. قارن العدد مع السكرين.` + (bad ? ` ${bad} سكرين ما فيه حتى كود.` : ''));
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'ckT') return; e.preventDefault();
+  const v = digits($('ckI').value), l = [...new Set(v.match(/[A-Za-z0-9]{6,}/g) || [])];
+  $('ckM').textContent = l.length ? '' : 'كتب الكود كامل.'; if (l.length) { addChecks(l.map(code => ({ code, name: '', sure: true }))); $('ckI').value = ''; render(); }
+});
+
+/* ---------- البوطونات ---------- */
+const A = {
+  tab: b => { tab = b.dataset.v; query = ''; month = today().slice(0, 7); render(); scrollTo(0, 0); },
+  sync: () => cfg.url && !['pin', 'locked'].includes(syncState) ? sync() : linkSheet(), settings, link: linkSheet, face, unlock: () => unlock(), names: () => { slipIds = []; slipInfo(); },
+  lockCode: () => { $('lkF').hidden = false; $('lkB').hidden = true; $('lkI').focus(); }, close: () => { toOpen = false; closeModal(); },
+  add: () => { if (!drafts.length) dueOn = plus(3); if (dueOn < today()) dueOn = plus(3); $('addS').hidden = false; $('addS').scrollTop = 0; totals(); ocr().catch(() => {}); },
+  closeAdd: () => { $('addS').hidden = true; $('rejects').innerHTML = ''; dups = []; drawDups(); $('prog').hidden = true; if (drafts.length) toast(cmd(drafts.length) + ' باقية ما تسجلاتش، كتلقاها فـ«زيد»'); },
+  cam: camOpen, camDone: camClose, save: saveAll,
+  retake: b => { redo = b.closest('.rej'); $('retake').click(); }, unrej: b => b.closest('.rej').remove(),
+  manual: () => { toOpen = false; form({ id: uid(), code: '', name: '', price: '', sure: true, img: '', busy: false }, true); },
+  draft: b => { const d = drafts.find(x => x.id === b.dataset.id); if (d) form(d, true); },
+  zoom: b => b.classList.toggle('big'),
+  fold: b => { folds.set(b.dataset.v, b.getAttribute('aria-expanded') !== 'true'); render(); },
+  drop: b => { drafts = drafts.filter(d => d.id !== b.dataset.id); dropPhoto(b.dataset.id); closeModal(); totals(); },
+  due: b => { dueOn = b.dataset.v; totals(); },
+  tick: b => {
+    const o = orders.find(x => x.id === b.dataset.id); if (!o) return;
+    used(); if (o.status === 'pending') { const a = left(o); change([o], x => addPay(x, a), `خديتي ${money(a)} درهم، مشات للأرشيف`); }
+    else if (o.status === 'returned') change([o], x => settle(x, paysOf(x)), 'رجعات باقية');
+    else change([o], x => settle(x, paysOf(x).slice(0, -1)), 'رجعات باقية');
+  },
+  part: b => { const o = orders.find(x => x.id === b.dataset.id); if (o) { used(); pay(o.dueOn, o.id); } },
+  unpay: b => { const o = orders.find(x => x.id === b.dataset.id); if (o) change([o], x => settle({ ...x }, paysOf(x).filter((_, i) => i !== Number(b.dataset.i))), 'تحيدات الدفعة'); },
+  pay: b => pay(b.dataset.v),
+  state: b => document.querySelectorAll('#eS button').forEach(x => x.setAttribute('aria-pressed', x === b)),
+  month: b => { month = shift(month, Number(b.dataset.v)); query = ''; render(); },
+  remind, report, backup, holdDays, mail,
+  holdSet: b => { prefs.hold = Number(b.dataset.v); store('cod.prefs', prefs); render(); settings(); },
+  bkSave: () => giveFile('oriflame-nuskha-' + today() + '.json', 'application/json', JSON.stringify({ app: 'cod', v: 1, date: today(), orders, info })).then(ok => { if (ok) { store('cod.backup', today()); closeModal(); toast('خرجات النسخة'); } }),
+  cashOpen: () => { $('pC').hidden = !$('pC').hidden; if (!$('pC').hidden) $('nt200').focus(); },
+  liv: b => { const o = orders.find(x => x.id === b.dataset.id); if (o) change([o], { liv: today() }, 'تعلم عليها: طلعات ليفري'); },
+  livAll: () => { const l = toLiv(); if (l.length) change(l, { liv: today() }, cmd(l.length) + ' طلعو ليفري'); },
+  ckLiv: () => { const l = checks.map(c => verdict(c.code).o).filter(o => o && o.status === 'paid' && !o.liv); if (l.length) change(l, { liv: today() }, cmd(l.length) + ' طلعو ليفري'); },
+  torch: async () => { const t = stream?.getVideoTracks()[0]; if (!t) return; torchOn = !torchOn; try { await t.applyConstraints({ advanced: [{ torch: torchOn }] }); $('torch').setAttribute('aria-pressed', torchOn); } catch { torchOn = false; $('torch').hidden = true; } },
+  undup: b => { dups = dups.filter(c => c !== b.dataset.code); drawDups(); },
+  ckAdd: b => { form({ id: uid(), code: b.dataset.code, name: b.dataset.name, price: '', sure: true, img: '', busy: false, note: '' }, true); toOpen = true; },
+  ckCopy: async () => { try { await navigator.clipboard.writeText(checks.map(c => c.code).filter(c => verdict(c).k === 'paid').join('\n')); toast('تنسخو الكودات الخالصين'); } catch { toast('ما قدرتش ننسخ'); } },
+  ckClear: () => { checks = []; $('ckM').textContent = ''; render(); },
+  edit: b => edit(b.dataset.id), move: b => move(b.dataset.v),
+  slipAll: () => slip(pending().sort((a, b) => a.dueOn < b.dueOn ? -1 : a.dueOn > b.dueOn ? 1 : 0).map(o => o.id)), slip: b => slip(idsOf(b.dataset.v)), slipPaid: b => slip([...new Set(orders.filter(o => paysOf(o).some(p => p.d === b.dataset.v)).map(o => o.id))]), slipSend, slipInfo, slipBack: () => slipIds.length ? slip(slipIds) : settings(),
+  slipText: () => waOpen(message(slipIds)),
+  del: b => { const o = orders.find(x => x.id === b.dataset.id); closeModal(); if (o) change([o], { status: 'deleted' }, 'تمسحات'); }
+};
+/* الجران: برك مطول كيحل السطر، والقيسة العادية ما كتسجل والو */
+const used = () => { if (swiped < 3) store('cod.swiped', ++swiped); };
+const isOpenRow = r => Math.abs(r.scrollLeft) > 20, closeRows = x => document.querySelectorAll('#main .row').forEach(r => { if (r !== x && isOpenRow(r)) r.scrollTo({ left: 0, behavior: 'smooth' }); });
+const openRow = r => r.scrollTo({ left: -r.querySelector('.side').offsetWidth, behavior: 'smooth' });
+let hold = 0, held = false, from = null;
+document.addEventListener('pointerdown', e => {
+  held = false; clearTimeout(hold); const r = e.target.closest('#main .row'); closeRows(r); if (!r || !e.target.closest('.open')) return;
+  from = [e.clientX, e.clientY]; hold = setTimeout(() => { held = true; navigator.vibrate?.(30); openRow(r); }, 420);
+});
+document.addEventListener('pointermove', e => { if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 8) clearTimeout(hold); });
+for (const x of ['pointerup', 'pointercancel']) document.addEventListener(x, () => clearTimeout(hold));
+document.addEventListener('contextmenu', e => { if (e.target.closest('.row')) e.preventDefault(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const r = b.classList.contains('open') && b.closest('#main .row');
+  if (r && (held || isOpenRow(r))) { if (!held) r.scrollTo({ left: 0, behavior: 'smooth' }); held = false; return; }
+  A[b.dataset.a](b);
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { query = e.target.value; $('res').innerHTML = results(); } });
+let shown = today();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (!$('cam').hidden) camClose(); if (!asking) hiddenAt = Date.now(); return; }
+  if (lock && hiddenAt && !asking && Date.now() - hiddenAt > 60000) { showLock(); unlock(true); }
+  if (shown !== today()) { shown = today(); render(); }
+  sync();
+});
+addEventListener('online', sync);
+setInterval(() => { if (shown !== today()) { shown = today(); render(); } }, 60000);
+if (lock) { showLock(); unlock(true); }
+render(); sync();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
