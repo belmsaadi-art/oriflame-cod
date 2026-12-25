@@ -420,10 +420,11 @@ function message(ids) {
     ...s.l.map((o, i) => `${i + 1}. ${o.code} : ${raw(o.price)} درهم` + (!got(o) ? '' : left(o) > 0 ? ` (المؤدى ${raw(got(o))}، الباقي ${raw(left(o))})` : ' (خالصة)') + (s.multi && left(o) > 0 ? ` - موعدها ${DAYS[toDate(o.dueOn).getDay()]} ${dm(o.dueOn)}` : '')), '',
     `المجموع (${s.l.length}): ${raw(s.total)} درهم`, ...(s.paid ? [...s.pays.map(([d, a]) => `المؤدى يوم ${dmy(d)}: ${raw(a)} درهم`), `*الباقي: ${raw(s.rest)} درهم*`] : [`*المبلغ الواجب أداؤه: ${raw(s.total)} درهم*`])].filter((x, i) => x || (x === '' && i > 2)).join('\n');
 }
-async function slipImage(ids) {
+async function slipImage(ids, links) {
   try { await Promise.all([400, 500, 600, 700].map(w => document.fonts.load(w + ' 30px "IBM Plex Sans Arabic"', 'وصل 12'))); } catch {}
   const s = slipData(ids), W = 1080, M = 80, R = W - M, INK = '#16241f', SOFT = '#5f6e68', DEEP = '#10453a', F = '"IBM Plex Sans Arabic","SF Arabic",Tahoma,sans-serif';
   const meta = [[info.to && 'إلى: ' + info.to, info.me && 'من: ' + info.me], [dmy(today()), !s.multi && s.due.length && 'موعد الأداء: ' + s.due.map(d => DAYS[toDate(d).getDay()] + ' ' + dmy(d)).join('، ')]].map(l => l.filter(Boolean)).filter(l => l.length);
+  if (links?.size) meta.push(['برك على الكود الأزرق باش تشوف التصويرة ديالو']);
   const note = o => [got(o) ? (left(o) > 0 ? `المؤدى ${money(got(o))}، الباقي ${money(left(o))}` : 'خالصة') : '', s.multi && left(o) > 0 ? `موعدها ${DAYS[toDate(o.dueOn).getDay()]} ${dm(o.dueOn)}` : ''].filter(Boolean).join('   ·   '), rowH = o => note(o) ? 104 : 78;
   const sums = s.paid ? [['المجموع', s.total], ...s.pays.map(([d, a]) => ['المؤدى يوم ' + dmy(d), a])] : [];
   const B = 176, H = B + 34 + meta.length * 46 + 44 + s.l.reduce((t, o) => t + rowH(o), 0) + 30 + sums.length * 56 + 130 + 60;
@@ -434,12 +435,13 @@ async function slipImage(ids) {
   T('وصل كوموندات أوريفلام', R, 78, 46, 700, DEEP);
   x.font = `600 28px ${F}`; const sw = x.measureText(s.state).width + 44; x.fillStyle = s.paid && !(s.rest > 0) ? DEEP : '#fff'; x.beginPath(); x.roundRect ? x.roundRect(M, 50, sw, 56, 28) : x.rect(M, 50, sw, 56); x.fill();
   T(s.state, M + sw / 2, 79, 28, 600, s.paid && !(s.rest > 0) ? '#fff' : DEEP, 'center');
-  let y = B + 34;
+  let y = B + 34; c.rows = new Map();
   for (const l of meta) { T(l.join('   ·   '), R, y + 23, 28, 400, SOFT, 'right', W - 2 * M); y += 46; }
   y += 42; rule(y); y += 2;
   for (const o of s.l) {
     const h = rowH(o), n = note(o), Y = y + (n ? 38 : h / 2);
-    T('\u2066' + o.code + '\u2069', R, Y, 32); T(money(o.price), M, Y, 32, 500, INK, 'left');
+    const hot = links?.has(o.id); T('\u2066' + o.code + '\u2069', R, Y, 32, hot ? 600 : 400, hot ? '#0b57d0' : INK);
+    if (hot) { const w = x.measureText(o.code).width; x.fillRect(R - w, Y + 19, w, 3); } c.rows.set(o.id, [y, h]); T(money(o.price), M, Y, 32, 500, INK, 'left');
     if (n) T(n, R, y + 76, 25, 400, left(o) > 0 ? SOFT : DEEP);
     y += h; rule(y - 2);
   }
@@ -450,11 +452,11 @@ async function slipImage(ids) {
   return c;
 }
 /* الوصل بالتصاور: صفحات A4، وقدام كل كود الطرف الفوقاني ديال التيكي (COD، السمية، النمرة، الكود) */
-async function slipShot(o) {
+async function slipShot(o, W = 645) {
   const u = await photoOf(o.id, o.photo); if (!u) return null;
   try {
     const im = new Image(); im.src = u; await im.decode();
-    const w = im.naturalWidth, c = canvas(645, 387); c.getContext('2d').drawImage(im, w * .05, w * .05, w * .9, w * .54, 0, 0, c.width, c.height); return c;
+    const w = im.naturalWidth, c = canvas(W, W * .6); c.getContext('2d').drawImage(im, w * .05, w * .05, w * .9, w * .54, 0, 0, c.width, c.height); return c;
   } catch { return null; }
 }
 async function slipPages(ids, alive, say) {
@@ -494,14 +496,55 @@ async function slipPages(ids, alive, say) {
   if (pages.length > 1) pages.forEach((c, i) => { x = c.getContext('2d'); T(`\u2066${i + 1} / ${pages.length}\u2069`, W / 2, H - 28, 24, 400, SOFT, 'center'); });
   return pages;
 }
-let slipIds = [], slipFiles = [], slipN = 0, slipPics = false;
-async function slip(ids, pics = false) {
-  slipIds = ids; slipFiles = []; slipPics = pics; const me = ++slipN, alive = () => me === slipN && !!document.querySelector('.slip');
-  modal(`<h2>الوصل ديال السيد</h2><div class="chips" style="grid-template-columns:1fr 1fr">${[['', 'بلا تصاور'], ['1', 'بالتصاور']].map(([v, l]) => `<button type="button" data-a="slipPic" data-v="${v}" aria-pressed="${!!v === pics}">${l}</button>`).join('')}</div><div class="slip"><p>كنوجد الوصل…</p></div>
+/* PDF: اللائحة، ومن بعد صفحة لكل تيكي. الكود كيدي للتصويرة، والبوطونة كترجع للائحة */
+async function slipPdf(ids, alive, say) {
+  const l = slipData(ids).l, shots = [], W = 1080, F = '"IBM Plex Sans Arabic","SF Arabic",Tahoma,sans-serif';
+  const jpg = async c => { const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .85)); if (!b) throw 0; const o = { w: c.width, h: c.height, data: new Uint8Array(await b.arrayBuffer()), links: [] }; c.width = c.height = 0; return o; };
+  try { await Promise.all([400, 600, 700].map(w => document.fonts.load(w + ' 30px "IBM Plex Sans Arabic"', 'وصل 12'))); } catch {}
+  for (const [i, o] of l.entries()) {
+    say(`كنجيب التصاور ${i + 1} من ${l.length}…`);
+    const im = await slipShot(o, 960); if (!alive()) return null; if (!im) continue;
+    const c = canvas(W, 960), x = c.getContext('2d'), T = (t, X, Y, s, w, col, al) => { x.font = `${w} ${s}px ${F}`; x.fillStyle = col; x.textAlign = al; x.fillText(t, X, Y); };
+    x.direction = 'rtl'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillRect(0, 0, W, 960); x.fillStyle = '#a9e3d1'; x.fillRect(0, 0, W, 130);
+    T('\u2066' + o.code + '\u2069', W - 60, 68, 48, 700, '#10453a', 'right'); T(money(o.price) + ' درهم', 60, 68, 44, 700, '#10453a', 'left');
+    x.drawImage(im, 60, 160); x.strokeStyle = '#cfdad4'; x.lineWidth = 2; x.strokeRect(60, 160, 960, 576); im.width = im.height = 0;
+    x.fillStyle = '#10453a'; x.fillRect(60, 790, 960, 110); T('رجع للائحة', W / 2, 847, 38, 600, '#fff', 'center');
+    shots.push({ o, page: await jpg(c) });
+  }
+  const c = await slipImage(ids, new Set(shots.map(s => s.o.id))); if (!alive()) return null;
+  const view = c.toDataURL('image/jpeg', .85), rows = c.rows, list = await jpg(c);
+  shots.forEach(({ o, page }, i) => { const [y, h] = rows.get(o.id); list.links.push([0, y, W, h, i + 1, 0]); page.links.push([60, 790, 960, 110, 0, Math.max(0, y - 200)]); });
+  return { file: new File([pdf([list, ...shots.map(s => s.page)])], 'wasl-' + today() + '.pdf', { type: 'application/pdf' }), view, n: shots.length };
+}
+/* links: [x, y, w, h, الصفحة, y ديالها] بالبيكسل من الفوق. البيكسل = نص نقطة */
+function pdf(pages) {
+  const enc = new TextEncoder(), out = [], at = []; let n = 0; const k = .5, no = i => 3 + i * 3;
+  const add = v => { const b = typeof v === 'string' ? enc.encode(v) : v; out.push(b); n += b.length; }, obj = (id, ...v) => { at[id] = n; add(id + ' 0 obj\n'); v.forEach(add); add('\nendobj\n'); };
+  add('%PDF-1.4\n'); add(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  obj(1, '<</Type/Catalog/Pages 2 0 R>>'); obj(2, `<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_, i) => no(i) + ' 0 R').join(' ')}]>>`);
+  pages.forEach((p, i) => {
+    const w = p.w * k, h = p.h * k, id = no(i), draw = `q ${w} 0 0 ${h} 0 0 cm /I Do Q`;
+    const an = p.links.map(([x, y, a, b, to, ty]) => `<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect[${x * k} ${h - (y + b) * k} ${(x + a) * k} ${h - y * k}]/Dest[${no(to)} 0 R/XYZ 0 ${(pages[to].h - ty) * k} null]>>`).join('');
+    obj(id, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I ${id + 2} 0 R>>>>/Contents ${id + 1} 0 R/Annots[${an}]>>`);
+    obj(id + 1, `<</Length ${draw.length}>>stream\n${draw}\nendstream`);
+    obj(id + 2, `<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.data.length}>>stream\n`, p.data, '\nendstream');
+  });
+  const x = n; add(`xref\n0 ${at.length}\n0000000000 65535 f \n` + at.slice(1).map(v => String(v).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<</Size ${at.length}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF\n`);
+  return new Blob(out, { type: 'application/pdf' });
+}
+let slipIds = [], slipFiles = [], slipN = 0, slipMode = '';
+async function slip(ids, mode = '') {
+  slipIds = ids; slipFiles = []; slipMode = mode; const pics = mode === 'pics', me = ++slipN, alive = () => me === slipN && !!document.querySelector('.slip');
+  modal(`<h2>الوصل ديال السيد</h2><div class="chips" >${[['', 'بلا تصاور'], ['pics', 'بالتصاور'], ['pdf', 'PDF بالكليك']].map(([v, l]) => `<button type="button" data-a="slipPic" data-v="${v}" aria-pressed="${v === mode}">${l}</button>`).join('')}</div><div class="slip"><p>كنوجد الوصل…</p></div>
   <button type="button" class="btn go" id="slipB" data-a="slipSend" disabled>صيفط ولا طبع</button>
   <div class="btns" style="justify-content:space-between"><button type="button" class="link" data-a="slipText">صيفطو كتابة</button><button type="button" class="link" data-a="slipInfo">بدل السميات</button><button type="button" class="link" data-a="close">سد</button></div>`, () => {});
   const say = v => { const p = document.querySelector('.slip p'); if (p) p.textContent = v; };
   try {
+    if (mode === 'pdf') {
+      const d = await slipPdf(ids, alive, say); if (!d || !alive()) return;
+      const im = new Image(), p = document.createElement('p'); im.alt = message(ids); im.src = d.view; p.style.padding = '14rem'; p.textContent = d.n ? `فالـPDF: كل كود أزرق كيحل التصويرة ديالو (${d.n})` : 'ما كاينة حتى تصويرة فهاد الوصل';
+      document.querySelector('.slip').replaceChildren(p, im); slipFiles = [d.file]; $('slipB').disabled = false; return;
+    }
     const l = pics ? await slipPages(ids, alive, say) : [await slipImage(ids)]; if (!l || !alive()) return;
     const type = pics ? 'image/jpeg' : 'image/png', files = [], ims = [];
     for (const [i, c] of l.entries()) {
@@ -522,7 +565,7 @@ const waPhone = () => { const d = info.phone.replace(/\D/g, '').replace(/^00/, '
 function slipInfo() {
   modal(`<h2>المعلومات ديال الوصل</h2><label>السمية اللي غتبان من جهتك<input id="iM" dir="auto" value="${esc(info.me)}" autocomplete="off"></label><label>سمية السيد<input id="iT" dir="auto" value="${esc(info.to)}" autocomplete="off"></label><label>واتساب ديالو<input id="iP" class="ltr" type="tel" value="${esc(info.phone)}" placeholder="06…" autocomplete="off"></label><p class="err" id="iE"></p><div class="btns"><button class="btn go">سجل</button><button type="button" class="btn" data-a="slipBack">رجع</button></div>`, () => {
     const phone = $('iP').value.trim(); if (phone && !/^\+?[\d\s.-]{9,18}$/.test(phone)) return $('iE').textContent = 'النمرة ماشي صحيحة.';
-    info = { me: $('iM').value.trim(), to: $('iT').value.trim(), phone }; store('cod.info', info); if (slipIds.length) slip(slipIds, slipPics); else { closeModal(); toast('تسجلات المعلومات'); }
+    info = { me: $('iM').value.trim(), to: $('iT').value.trim(), phone }; store('cod.info', info); if (slipIds.length) slip(slipIds, slipMode); else { closeModal(); toast('تسجلات المعلومات'); }
   });
 }
 
@@ -1127,7 +1170,7 @@ const A = {
   ckCopy: async () => { try { await navigator.clipboard.writeText(checks.map(c => c.code).filter(c => verdict(c).k === 'paid').join('\n')); toast('تنسخو الكودات الخالصين'); } catch { toast('ما قدرتش ننسخ'); } },
   ckClear: () => { checks = []; $('ckM').textContent = ''; render(); },
   edit: b => edit(b.dataset.id), move: b => move(b.dataset.v),
-  slipAll: () => slip(pending().sort((a, b) => a.dueOn < b.dueOn ? -1 : a.dueOn > b.dueOn ? 1 : 0).map(o => o.id)), slip: b => slip(idsOf(b.dataset.v)), slipPaid: b => slip([...new Set(orders.filter(o => paysOf(o).some(p => p.d === b.dataset.v)).map(o => o.id))]), slipSend, slipInfo, slipPic: b => slip(slipIds, !!b.dataset.v), slipBack: () => slipIds.length ? slip(slipIds, slipPics) : settings(),
+  slipAll: () => slip(pending().sort((a, b) => a.dueOn < b.dueOn ? -1 : a.dueOn > b.dueOn ? 1 : 0).map(o => o.id)), slip: b => slip(idsOf(b.dataset.v)), slipPaid: b => slip([...new Set(orders.filter(o => paysOf(o).some(p => p.d === b.dataset.v)).map(o => o.id))]), slipSend, slipInfo, slipPic: b => slip(slipIds, b.dataset.v), slipBack: () => slipIds.length ? slip(slipIds, slipMode) : settings(),
   slipText: () => waOpen(message(slipIds)),
   del: b => { const o = orders.find(x => x.id === b.dataset.id); closeModal(); if (o) change([o], { status: 'deleted' }, 'تمسحات'); }
 };
