@@ -496,10 +496,10 @@ async function slipPages(ids, alive, say) {
   if (pages.length > 1) pages.forEach((c, i) => { x = c.getContext('2d'); T(`\u2066${i + 1} / ${pages.length}\u2069`, W / 2, H - 28, 24, 400, SOFT, 'center'); });
   return pages;
 }
+const jpg = async c => { const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .85)); if (!b) throw 0; const o = { w: c.width, h: c.height, data: new Uint8Array(await b.arrayBuffer()), links: [] }; c.width = c.height = 0; return o; };
 /* PDF: اللائحة، ومن بعد صفحة لكل تيكي. الكود كيدي للتصويرة، والبوطونة كترجع للائحة */
 async function slipPdf(ids, alive, say) {
   const l = slipData(ids).l, shots = [], W = 1080, F = '"IBM Plex Sans Arabic","SF Arabic",Tahoma,sans-serif';
-  const jpg = async c => { const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .85)); if (!b) throw 0; const o = { w: c.width, h: c.height, data: new Uint8Array(await b.arrayBuffer()), links: [] }; c.width = c.height = 0; return o; };
   try { await Promise.all([400, 600, 700].map(w => document.fonts.load(w + ' 30px "IBM Plex Sans Arabic"', 'وصل 12'))); } catch {}
   for (const [i, o] of l.entries()) {
     say(`كنجيب التصاور ${i + 1} من ${l.length}…`);
@@ -517,8 +517,8 @@ async function slipPdf(ids, alive, say) {
   return { file: new File([pdf([list, ...shots.map(s => s.page)])], 'wasl-' + today() + '.pdf', { type: 'application/pdf' }), view, n: shots.length };
 }
 /* links: [x, y, w, h, الصفحة, y ديالها] بالبيكسل من الفوق. البيكسل = نص نقطة */
-function pdf(pages) {
-  const enc = new TextEncoder(), out = [], at = []; let n = 0; const k = .5, no = i => 3 + i * 3;
+function pdf(pages, k = .5) {
+  const enc = new TextEncoder(), out = [], at = []; let n = 0; const no = i => 3 + i * 3;
   const add = v => { const b = typeof v === 'string' ? enc.encode(v) : v; out.push(b); n += b.length; }, obj = (id, ...v) => { at[id] = n; add(id + ' 0 obj\n'); v.forEach(add); add('\nendobj\n'); };
   add('%PDF-1.4\n'); add(new Uint8Array([37, 226, 227, 207, 211, 10]));
   obj(1, '<</Type/Catalog/Pages 2 0 R>>'); obj(2, `<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_, i) => no(i) + ' 0 R').join(' ')}]>>`);
@@ -546,12 +546,9 @@ async function slip(ids, mode = '') {
       document.querySelector('.slip').replaceChildren(p, im); slipFiles = [d.file]; $('slipB').disabled = false; return;
     }
     const l = pics ? await slipPages(ids, alive, say) : [await slipImage(ids)]; if (!l || !alive()) return;
-    const type = pics ? 'image/jpeg' : 'image/png', files = [], ims = [];
-    for (const [i, c] of l.entries()) {
-      const b = await new Promise(ok => c.toBlob(ok, type, .88)); if (!b) throw 0;
-      const im = new Image(); im.alt = i ? `الوصل، الصفحة ${i + 1}` : message(ids); im.src = c.toDataURL(type, .88); ims.push(im); c.width = c.height = 0;
-      files.push(new File([b], 'wasl-' + today() + (l.length > 1 ? '-' + (i + 1) : '') + (pics ? '.jpg' : '.png'), { type }));
-    }
+    const ims = l.map((c, i) => { const im = new Image(); im.alt = i ? `الوصل، الصفحة ${i + 1}` : message(ids); im.src = pics ? c.toDataURL('image/jpeg', .85) : c.toDataURL('image/png'); return im; }), files = [];
+    if (pics) { const k = 595 / l[0].width, ps = []; for (const c of l) ps.push(await jpg(c)); files.push(new File([pdf(ps, k)], 'wasl-tsawer-' + today() + '.pdf', { type: 'application/pdf' })); }
+    else { const b = await new Promise(ok => l[0].toBlob(ok, 'image/png')); if (!b) throw 0; files.push(new File([b], 'wasl-' + today() + '.png', { type: 'image/png' })); }
     if (!alive()) return;
     document.querySelector('.slip').replaceChildren(...ims); slipFiles = files; $('slipB').disabled = false;
   } catch { if (alive()) say('ما قدرتش نوجد الوصل. سد وعاود.'); }
