@@ -163,6 +163,7 @@ input.ltr{direction:ltr;text-align:left}
 #cam .b{padding:12rem 18rem calc(14rem + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12rem}
 #cam .b p{flex:1;font-size:14rem;color:#ccc}#cam .b b{display:block;font-size:21rem;color:#fff;text-align:start}
 #cam .btn{background:var(--mint)}#torch[aria-pressed=true]{background:#ffd76a}
+#bk{position:fixed;z-index:60;width:46rem;height:46rem;margin-top:-23rem;border-radius:50%;background:var(--paper);color:var(--deep);border:1px solid var(--line);box-shadow:0 2rem 10rem #10453a40;display:grid;place-items:center;pointer-events:none}#bk.on{background:var(--deep);color:#fff}#bk svg{width:26rem;height:26rem;stroke-width:2.4}
 #toast{position:fixed;inset:auto 16rem calc(86rem + env(safe-area-inset-bottom));z-index:30;max-width:528rem;margin:auto;background:var(--ink);color:#fff;border-radius:14rem;padding:4rem 16rem;display:flex;align-items:center;gap:12rem;min-height:50rem;font-size:15rem}
 #toast span{flex:1}#toast button{color:var(--mint);font-weight:600;padding:0 6rem}
 .payl{max-height:32vh;overflow-y:auto;border:1.5rem solid var(--line);border-radius:14rem}
@@ -233,6 +234,7 @@ fitZoom();addEventListener('resize',fitZoom);
 </section>
 <div id="modal" class="modal" hidden></div>
 <div id="lock" hidden><svg class="f" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M9 9v1.5M15 9v1.5M12 9v4h-1M9 15.5c1.8 1.4 4.2 1.4 6 0"/></svg><h2>كوموندات أوريفلام</h2><button class="btn go" data-a="unlock">حل بـ Face ID</button><p class="err" id="lkE" role="alert"></p><button class="link" data-a="lockCode" id="lkB">دخل بالكود ديال الاحتياط</button><form id="lkF" hidden><input id="lkI" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="الكود ديال الاحتياط"><button class="btn go">حل</button></form></div>
+<div id="bk" aria-hidden="true" hidden></div>
 <div id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.4/dist/iife/reader/index.js" defer></script>
@@ -570,12 +572,18 @@ function slipInfo() {
 }
 
 /* ---------- النوافذ ---------- */
+let under = [];
 function modal(html, submit) {
-  const m = $('modal'); m.innerHTML = `<form novalidate>${html}</form>`; m.hidden = false; $('toast').hidden = true;
+  const m = $('modal'), old = m.hidden ? null : m.firstChild, y = m.scrollTop;
+  m.innerHTML = `<form novalidate>${html}</form>`; m.hidden = false; $('toast').hidden = true;
+  /* النافذة اللي قبل كتبقى محفوظة باش السوايب يرجع ليها */
+  const name = f => f?.querySelector('h2')?.textContent, me = name(m.firstChild);
+  if (under.length && name(under[under.length - 1].f) === me) under.pop(); else if (old && name(old) !== me) under.push({ f: old, y });
+  guard();
   m.firstChild.onsubmit = e => { e.preventDefault(); submit(m.firstChild); };
 }
 let toOpen = false;
-const closeModal = () => { $('modal').hidden = true; $('modal').innerHTML = ''; };
+const closeModal = () => { $('modal').hidden = true; $('modal').innerHTML = ''; under = []; };
 $('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
 function form(o, draft) {
   modal(`<h2>${draft ? 'الكوموند' : 'تفاصيل الكوموند'}</h2><img class="photo" id="eI" alt="تصويرة التيكي" data-a="zoom" hidden><p class="err">${esc(draft ? problem(o) : '')}</p><div class="two"><label>الكود<input id="eC" class="ltr" value="${esc(o.code)}" autocomplete="off"></label><label>الثمن (درهم)<input id="eP" class="ltr" inputmode="decimal" value="${esc(o.price)}"></label></div><label>السمية<input id="eN" dir="auto" value="${esc(o.name)}" autocomplete="off"></label><label>ملاحظة (غير ليك، ما كتبانش فالوصل)<input id="eO" dir="auto" maxlength="150" value="${esc((draft ? o.memo : o.note) || '')}" autocomplete="off"></label>
@@ -1153,7 +1161,7 @@ document.addEventListener('submit', e => {
 
 /* ---------- البوطونات ---------- */
 const A = {
-  tab: b => { tab = b.dataset.v; query = ''; month = today().slice(0, 7); render(); scrollTo(0, 0); },
+  tab: b => { if (tab !== b.dataset.v) mark(); tab = b.dataset.v; query = ''; month = today().slice(0, 7); render(); scrollTo(0, 0); },
   sync: () => cfg.url && !['pin', 'locked'].includes(syncState) ? sync() : linkSheet(), settings, link: linkSheet, face, unlock: () => unlock(), names: () => { slipIds = []; slipInfo(); },
   lockCode: () => { $('lkF').hidden = false; $('lkB').hidden = true; $('lkI').focus(); }, close: () => { toOpen = false; closeModal(); },
   add: () => { if (!drafts.length) dueOn = plus(3); if (dueOn < today()) dueOn = plus(3); $('addS').hidden = false; $('addS').scrollTop = 0; totals(); ocr().catch(() => {}); },
@@ -1163,7 +1171,7 @@ const A = {
   manual: () => { toOpen = false; form({ id: uid(), code: '', name: '', price: '', sure: true, img: '', busy: false }, true); },
   draft: b => { const d = drafts.find(x => x.id === b.dataset.id); if (d) form(d, true); },
   zoom: b => b.classList.toggle('big'),
-  fold: b => { folds.set(b.dataset.v, b.getAttribute('aria-expanded') !== 'true'); render(); },
+  fold: b => { if (b.getAttribute('aria-expanded') !== 'true') mark(); folds.set(b.dataset.v, b.getAttribute('aria-expanded') !== 'true'); render(); },
   drop: b => { drafts = drafts.filter(d => d.id !== b.dataset.id); dropPhoto(b.dataset.id); closeModal(); totals(); },
   due: b => { dueOn = b.dataset.v; totals(); },
   tick: b => {
@@ -1176,7 +1184,7 @@ const A = {
   unpay: b => { const o = orders.find(x => x.id === b.dataset.id); if (o) change([o], x => settle({ ...x }, paysOf(x).filter((_, i) => i !== Number(b.dataset.i))), 'تحيدات الدفعة'); },
   pay: b => pay(b.dataset.v),
   state: b => document.querySelectorAll('#eS button').forEach(x => x.setAttribute('aria-pressed', x === b)),
-  month: b => { month = shift(month, Number(b.dataset.v)); query = ''; render(); },
+  month: b => { mark(); month = shift(month, Number(b.dataset.v)); query = ''; render(); },
   remind, report, backup, holdDays, mail,
   holdSet: b => { prefs.hold = Number(b.dataset.v); store('cod.prefs', prefs); render(); settings(); },
   bkSave: () => giveFile('oriflame-nuskha-' + today() + '.json', 'application/json', JSON.stringify({ app: 'cod', v: 1, date: today(), orders, info })).then(ok => { if (ok) { store('cod.backup', today()); closeModal(); toast('خرجات النسخة'); } }),
@@ -1194,6 +1202,47 @@ const A = {
   slipText: () => waOpen(message(slipIds)),
   del: b => { const o = orders.find(x => x.id === b.dataset.id); closeModal(); if (o) change([o], { status: 'deleted' }, 'تمسحات'); }
 };
+/* ---------- الرجوع بالسوايب من الجناب، بحال أندرويد ---------- */
+let trail = [], backAt = 0;
+const here = () => ({ tab, month, query, open: [...folds].filter(x => x[1]).map(x => x[0]).sort(), y: scrollY }), same = (a, b) => JSON.stringify({ ...a, y: 0 }) === JSON.stringify({ ...b, y: 0 });
+function mark() { trail.push(here()); if (trail.length > 40) trail.shift(); }
+function canBack() {
+  if (!$('lock').hidden) return false;
+  if (!$('cam').hidden || !$('modal').hidden || !$('addS').hidden) return true;
+  const h = here(); while (trail.length && same(trail[trail.length - 1], h)) trail.pop();
+  return trail.length > 0 || tab !== 'home';
+}
+function back() {
+  if (!canBack()) return; backAt = Date.now(); document.activeElement?.blur?.();
+  if (!$('cam').hidden) return camClose();
+  if (!$('modal').hidden) {
+    toOpen = false; const u = under.pop(); if (!u) return closeModal();
+    $('modal').replaceChildren(u.f); $('modal').scrollTop = u.y; if (u.f.querySelector('.slip')) slip(slipIds, slipMode); return;
+  }
+  if (!$('addS').hidden) return A.closeAdd();
+  const s = trail.pop() || { tab: 'home', month: today().slice(0, 7), query: '', open: [], y: 0 };
+  ({ tab, month, query } = s); folds.clear(); s.open.forEach(d => folds.set(d, true)); render(); scrollTo(0, s.y);
+}
+/* الرجوع ديال المتصفح والتيليفون كيدير نفس الخدمة، بلا ما يخرجك من الأبليكاسيون */
+function guard() { if (!history.state?.in && canBack()) history.pushState({ in: 1 }, ''); }
+history.scrollRestoration = 'manual'; if (history.state?.in) history.replaceState(null, '');
+addEventListener('popstate', () => { if (history.state?.in) return; if (Date.now() - backAt > 600) back(); guard(); });
+let sw = null;
+const unswipe = () => { sw = null; $('bk').hidden = true; };
+document.addEventListener('touchstart', e => {
+  unswipe(); if (e.touches.length !== 1) return;
+  const z = parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1, { clientX: x, clientY: y } = e.touches[0], W = document.documentElement.clientWidth;
+  const dir = x < 26 * z ? 1 : x > W - 26 * z ? -1 : 0; if (dir && canBack()) sw = { dir, x, y, z, d: 0, go: false };
+}, { passive: true });
+document.addEventListener('touchmove', e => {
+  if (!sw) return; if (e.touches.length !== 1) return unswipe();
+  const { clientX: x, clientY: y } = e.touches[0], d = (x - sw.x) * sw.dir / sw.z, v = Math.abs(y - sw.y) / sw.z, b = $('bk');
+  if (!sw.go) { if (Math.max(Math.abs(d), v) < 6) return; if (d <= v) return unswipe(); sw.go = true; clearTimeout(hold); b.innerHTML = sw.dir > 0 ? IC.nxt : IC.prev; b.hidden = false; }
+  if (e.cancelable) e.preventDefault(); sw.d = d; b.className = d > 55 ? 'on' : '';
+  b.style.cssText = `top:${sw.y / sw.z}rem;${sw.dir > 0 ? 'left' : 'right'}:${Math.min(22, d / 2.5 - 24)}rem`;
+}, { passive: false });
+document.addEventListener('touchend', () => { const go = sw?.go && sw.d > 55; unswipe(); if (go) { navigator.vibrate?.(15); back(); } });
+document.addEventListener('touchcancel', unswipe);
 /* الجران: برك مطول كيحل السطر، والقيسة العادية ما كتسجل والو */
 const used = () => { if (swiped < 3) store('cod.swiped', ++swiped); };
 const isOpenRow = r => Math.abs(r.scrollLeft) > 20, closeRows = x => document.querySelectorAll('#main .row').forEach(r => { if (r !== x && isOpenRow(r)) r.scrollTo({ left: 0, behavior: 'smooth' }); });
@@ -1210,13 +1259,13 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   const r = b.classList.contains('open') && b.closest('#main .row');
   if (r && (held || isOpenRow(r))) { if (!held) r.scrollTo({ left: 0, behavior: 'smooth' }); held = false; return; }
-  A[b.dataset.a](b);
+  A[b.dataset.a](b); guard();
 });
 document.addEventListener('input', e => { if (e.target.id === 'q') { query = e.target.value; $('res').innerHTML = results(); } });
 let shown = today();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (!$('cam').hidden) camClose(); if (!asking) hiddenAt = Date.now(); return; }
-  if (hiddenAt && Date.now() - hiddenAt > 60000 && folds.size) { folds.clear(); render(); }
+  if (hiddenAt && Date.now() - hiddenAt > 60000 && folds.size) { folds.clear(); trail = []; render(); }
   if (lock && hiddenAt && !asking && Date.now() - hiddenAt > 60000) { showLock(); unlock(true); }
   if (shown !== today()) { shown = today(); render(); }
   sync();
