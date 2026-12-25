@@ -419,20 +419,33 @@ function slipData(ids) {
   const due = [...new Set(l.filter(o => o.status === 'pending').map(o => o.dueOn))].sort();
   return { l, total, paid, rest, pays: [...pays].sort((a, b) => a[0] < b[0] ? -1 : 1), due, multi: due.length > 1, state: !paid ? 'في انتظار الأداء' : rest > 0 ? 'أداء جزئي' : 'تم الأداء بالكامل' };
 }
+/* إطار الموعد: علامة الخطر، النهار، وشحال خاص يتخلص فيه. صفر، وحمر إلا كان اليوم ولا فات */
+const dueH = s => s.due.length ? 92 + s.due.length * (s.multi ? 54 : 70) : 0;
+function dueBox(x, T, s, M, R, y) {
+  if (!s.due.length) return; const h = dueH(s) - 20, t = today(), hot = s.due[0] <= t, C = hot ? '#a51c2b' : '#7a4a00', cx = R - 72, cy = y + h / 2;
+  x.fillStyle = hot ? '#fbdfe1' : '#ffe9a8'; x.fillRect(M, y, R - M, h); x.strokeStyle = hot ? '#d3202f' : '#f0a800'; x.lineWidth = 5; x.strokeRect(M, y, R - M, h);
+  x.fillStyle = hot ? '#d3202f' : '#f0a800'; x.lineJoin = 'round'; x.lineWidth = 12; x.beginPath(); x.moveTo(cx, cy - 38); x.lineTo(cx + 44, cy + 34); x.lineTo(cx - 44, cy + 34); x.closePath(); x.fill(); x.stroke();
+  x.fillStyle = hot ? '#fff' : '#3d2c00'; x.fillRect(cx - 5, cy - 18, 10, 30); x.fillRect(cx - 5, cy + 19, 10, 10);
+  T(s.multi ? 'المرجو الانتباه لمواعيد الأداء' : 'المرجو الانتباه لموعد الأداء', R - 146, y + 38, 27, 600, C);
+  s.due.forEach((d, i) => {
+    const Y = y + (s.multi ? 88 + i * 54 : 98), z = s.multi ? 33 : 44, st = d < t ? ' (فات الموعد)' : d === t ? ' (اليوم)' : '', c = d <= t ? '#a51c2b' : '#16241f';
+    T(`${DAYS[toDate(d).getDay()]} ${dmy(d)}${st}`, R - 146, Y, z, 700, c, 'right', 520); T(money(sumLeft(s.l.filter(o => o.status === 'pending' && o.dueOn === d))) + ' درهم', M + 24, Y, z - 4, 700, c, 'left', 250);
+  });
+}
 function message(ids) {
   const s = slipData(ids);
-  return [`*وصل كوموندات أوريفلام* (${s.state})`, info.to && 'إلى السيد: ' + info.to, info.me && 'من طرف: ' + info.me, `التاريخ: ${dmy(today())}`, !s.multi && s.due.length && `موعد الأداء: ${s.due.map(d => DAYS[toDate(d).getDay()] + ' ' + dmy(d)).join('، ')}`, '',
+  return [`*وصل كوموندات أوريفلام* (${s.state})`, info.to && 'إلى السيد: ' + info.to, info.me && 'من طرف: ' + info.me, `التاريخ: ${dmy(today())}`, s.due.length && (s.multi ? '⚠️ *مواعيد الأداء:* ' + s.due.map(d => `${DAYS[toDate(d).getDay()]} ${dmy(d)} (${raw(sumLeft(s.l.filter(o => o.status === 'pending' && o.dueOn === d)))} درهم)`).join('، ') : `⚠️ *موعد الأداء: ${DAYS[toDate(s.due[0]).getDay()]} ${dmy(s.due[0])}*`), '',
     ...s.l.map((o, i) => `${i + 1}. ${o.code} : ${raw(o.price)} درهم` + (!got(o) ? '' : left(o) > 0 ? ` (المؤدى ${raw(got(o))}، الباقي ${raw(left(o))})` : ' (خالصة)') + (s.multi && left(o) > 0 ? ` - موعدها ${DAYS[toDate(o.dueOn).getDay()]} ${dm(o.dueOn)}` : '')), '',
     `المجموع (${s.l.length}): ${raw(s.total)} درهم`, ...(s.paid ? [...s.pays.map(([d, a]) => `المؤدى يوم ${dmy(d)}: ${raw(a)} درهم`), `*الباقي: ${raw(s.rest)} درهم*`] : [`*المبلغ الواجب أداؤه: ${raw(s.total)} درهم*`])].filter((x, i) => x || (x === '' && i > 2)).join('\n');
 }
 async function slipImage(ids, links) {
   try { await Promise.all([400, 500, 600, 700].map(w => document.fonts.load(w + ' 30px "IBM Plex Sans Arabic"', 'وصل 12'))); } catch {}
   const s = slipData(ids), W = 1080, M = 80, R = W - M, INK = '#16241f', SOFT = '#5f6e68', DEEP = '#10453a', F = '"IBM Plex Sans Arabic","SF Arabic",Tahoma,sans-serif';
-  const meta = [[info.to && 'إلى: ' + info.to, info.me && 'من: ' + info.me], [dmy(today()), !s.multi && s.due.length && 'موعد الأداء: ' + s.due.map(d => DAYS[toDate(d).getDay()] + ' ' + dmy(d)).join('، ')]].map(l => l.filter(Boolean)).filter(l => l.length);
+  const meta = [[info.to && 'إلى: ' + info.to, info.me && 'من: ' + info.me], ['تاريخ الوصل: ' + dmy(today())]].map(l => l.filter(Boolean)).filter(l => l.length);
   if (links?.size) meta.push(['برك على الكود الأزرق باش تشوف التصويرة ديالو']);
   const note = o => [got(o) ? (left(o) > 0 ? `المؤدى ${money(got(o))}، الباقي ${money(left(o))}` : 'خالصة') : '', s.multi && left(o) > 0 ? `موعدها ${DAYS[toDate(o.dueOn).getDay()]} ${dm(o.dueOn)}` : ''].filter(Boolean).join('   ·   '), rowH = o => note(o) ? 104 : 78;
   const sums = s.paid ? [['المجموع', s.total], ...s.pays.map(([d, a]) => ['المؤدى يوم ' + dmy(d), a])] : [];
-  const B = 176, H = B + 34 + meta.length * 46 + 44 + s.l.reduce((t, o) => t + rowH(o), 0) + 30 + sums.length * 56 + 130 + 60;
+  const B = 176, H = B + 34 + dueH(s) + meta.length * 46 + 44 + s.l.reduce((t, o) => t + rowH(o), 0) + 30 + sums.length * 56 + 130 + 60;
   const c = canvas(W, H), x = c.getContext('2d'); x.direction = 'rtl'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
   const T = (t, X, Y, size, w = 400, col = INK, al = 'right', max) => { x.font = `${w} ${size}px ${F}`; x.fillStyle = col; x.textAlign = al; x.fillText(t, X, Y, max); };
   const rule = Y => { x.fillStyle = '#e1e8e4'; x.fillRect(M, Y, W - 2 * M, 2); };
@@ -440,7 +453,7 @@ async function slipImage(ids, links) {
   T('وصل كوموندات أوريفلام', R, 78, 46, 700, DEEP);
   x.font = `600 28px ${F}`; const sw = x.measureText(s.state).width + 44; x.fillStyle = s.paid && !(s.rest > 0) ? DEEP : '#fff'; x.beginPath(); x.roundRect ? x.roundRect(M, 50, sw, 56, 28) : x.rect(M, 50, sw, 56); x.fill();
   T(s.state, M + sw / 2, 79, 28, 600, s.paid && !(s.rest > 0) ? '#fff' : DEEP, 'center');
-  let y = B + 34; c.rows = new Map();
+  let y = B + 34; c.rows = new Map(); dueBox(x, T, s, M - 24, R + 24, y); y += dueH(s);
   for (const l of meta) { T(l.join('   ·   '), R, y + 23, 28, 400, SOFT, 'right', W - 2 * M); y += 46; }
   y += 42; rule(y); y += 2;
   for (const o of s.l) {
@@ -468,7 +481,7 @@ async function slipPages(ids, alive, say) {
   try { await Promise.all([400, 500, 600, 700].map(w => document.fonts.load(w + ' 30px "IBM Plex Sans Arabic"', 'وصل 12'))); } catch {}
   const s = slipData(ids), W = 1080, H = 1528, K = 1.5, M = 60, R = W - M, PW = 430, PH = 258, ROW = 274, INK = '#16241f', SOFT = '#5f6e68', DEEP = '#10453a', F = '"IBM Plex Sans Arabic","SF Arabic",Tahoma,sans-serif';
   const sums = s.paid ? [['المجموع', s.total], ...s.pays.map(([d, a]) => ['المؤدى يوم ' + dmy(d), a])] : [], END = 20 + sums.length * 52 + 118, LOW = H - 56;
-  const meta = [[info.to && 'إلى: ' + info.to, info.me && 'من: ' + info.me], [dmy(today()), !s.multi && s.due.length && 'موعد الأداء: ' + s.due.map(d => DAYS[toDate(d).getDay()] + ' ' + dmy(d)).join('، ')]].map(l => l.filter(Boolean)).filter(l => l.length);
+  const meta = [[info.to && 'إلى: ' + info.to, info.me && 'من: ' + info.me], ['تاريخ الوصل: ' + dmy(today())]].map(l => l.filter(Boolean)).filter(l => l.length);
   const pages = []; let x, y;
   const T = (t, X, Y, size, w = 400, col = INK, al = 'right', max) => { x.font = `${w} ${size}px ${F}`; x.fillStyle = col; x.textAlign = al; x.fillText(t, X, Y, max); };
   const page = () => {
@@ -477,6 +490,7 @@ async function slipPages(ids, alive, say) {
     if (pages.length > 1) T('وصل كوموندات أوريفلام · ' + dmy(today()), R, 38, 26, 600, DEEP);
     else { T('وصل كوموندات أوريفلام', R, 72, 44, 700, DEEP, 'right', 640); T(s.state, M, 74, 28, 600, DEEP, 'left', 300); }
     y = B + 12;
+    if (pages.length === 1) { y += 8; dueBox(x, T, s, M, R, y); y += dueH(s); }
     if (pages.length === 1) for (const l of meta) { T(l.join('   ·   '), R, y + 22, 26, 400, SOFT, 'right', W - 2 * M); y += 42; }
     y += 8;
   };
