@@ -166,7 +166,7 @@ input.ltr{direction:ltr;text-align:left}
 .payl label{display:flex;align-items:center;gap:10rem;min-height:48rem;padding:4rem 12rem;border-bottom:1rem solid var(--line);color:var(--ink);font-size:16rem}
 .payl label:last-child{border:0}.payl input{width:22rem;height:22rem;margin:0;flex:none;accent-color:var(--deep);-webkit-appearance:auto}.payl span:last-child{margin-right:auto}
 .rest{background:var(--kraft2);border-radius:14rem;padding:12rem 14rem}.rest b{font-size:21rem}.rest label{margin-top:8rem}
-.slip{border:1rem solid var(--line);border-radius:14rem;max-height:54vh;overflow-y:auto}.slip img{display:block;width:100%}.slip p{padding:40rem;text-align:center;color:var(--soft)}
+.slip{border:1rem solid var(--line);border-radius:14rem;max-height:54vh;overflow-y:auto}.slip img{display:block;width:100%}.slip img+img{border-top:6rem solid var(--line)}.slip p{padding:40rem;text-align:center;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>
@@ -351,7 +351,7 @@ const folds = new Map(), cal = d => `<span class="cal"><b>${toDate(d).getDate()}
 let swiped = load('cod.swiped', 0);
 const tip = () => swiped < 3 ? `<p class="tip">${IC.swipe}جر السطر لليمن، ولا برك عليه مطول، باش تسجل الخلاص</p>` : '';
 function card(day, l, first) {
-  const g = gap(today(), day), late = g < 0, isOpen = folds.get(day) ?? true, D = esc(day);
+  const g = gap(today(), day), late = g < 0, isOpen = folds.get(day) ?? false, D = esc(day);
   const have = round(l.reduce((s, o) => s + got(o), 0)), total = sum(l);
   const when = late ? 'فات عليها ' + (g === -1 ? 'نهار' : -g + ' أيام') : g > 1 ? 'من هنا ' + g + ' أيام' : '';
   return `<section class="g ${late ? 'late' : ''}"><button class="gh" data-a="fold" data-v="${D}" aria-expanded="${!!isOpen}">${cal(day)}<span class="gt"><b>${dayName(day)}</b><small>${cmd(l.length)}${when ? ' · ' + when : ''}</small></span><span class="ga"><b class="n">${money(sumLeft(l))}</b><small>${have ? 'باقي من ' + money(total) : 'درهم'}</small></span>${IC.down}</button>`
@@ -384,7 +384,7 @@ function render() {
     if (!$('q')) m.innerHTML = '<input id="q" type="search" placeholder="قلب بالكود ولا بالسمية" aria-label="قلب"><button class="btn" style="width:100%;margin-bottom:14rem" data-a="report">' + IC.save + 'تقرير الشهر (Excel)</button><div id="res"></div>';
     $('q').value = query; $('res').innerHTML = results();
   } else {
-    const days = [...group(all, 'dueOn')].sort((a, b) => a[0] < b[0] ? -1 : 1), firstOpen = days.find(([d]) => folds.get(d) ?? true)?.[0];
+    const days = [...group(all, 'dueOn')].sort((a, b) => a[0] < b[0] ? -1 : 1), firstOpen = days.find(([d]) => folds.get(d) ?? false)?.[0];
     const part = (title, f, c) => { const x = days.filter(f); return x.length ? `<h2 class="sec ${c}">${title}</h2>` + x.map(([d, l]) => card(d, l, d === firstOpen)).join('') : ''; };
     m.innerHTML = `<div class="stats"><${all.length ? 'button data-a="slipAll"' : 'div'}><span>${IC.box}باقي عندو كامل</span><b>${money(sumLeft(all))}</b>${all.length ? '<em>الكشف الكامل</em></button>' : '</div>'}<div ${late.length ? 'class="late"' : ''}><span>${IC.warn}معطلة</span><b>${money(sumLeft(late))}</b></div></div>`
       + (cfg.url ? '' : '<p class="hint">الداتا غير فهاد التيليفون. <button data-a="link">ربط مع Google Sheet</button></p>')
@@ -449,26 +449,80 @@ async function slipImage(ids) {
   T(s.paid ? 'الباقي' : `المجموع (${cmd(s.l.length)})`, R, y + 60, 32, 600, DEEP); T(money(s.rest) + ' درهم', M, y + 58, 50, 700, DEEP, 'left');
   return c;
 }
-let slipIds = [], slipFile = null, slipN = 0;
-async function slip(ids) {
-  slipIds = ids; slipFile = null; const me = ++slipN;
-  modal(`<h2>الوصل ديال السيد</h2><div class="slip"><p>كنوجد الوصل…</p></div>
-  <button type="button" class="btn go" id="slipB" data-a="slipSend" disabled>صيفط فواتساب</button>
+/* الوصل بالتصاور: صفحات A4، وقدام كل كود الطرف الفوقاني ديال التيكي (COD، السمية، النمرة، الكود) */
+async function slipShot(o) {
+  const u = await photoOf(o.id, o.photo); if (!u) return null;
+  try {
+    const im = new Image(); im.src = u; await im.decode();
+    const w = im.naturalWidth, c = canvas(645, 387); c.getContext('2d').drawImage(im, w * .05, w * .05, w * .9, w * .54, 0, 0, c.width, c.height); return c;
+  } catch { return null; }
+}
+async function slipPages(ids, alive, say) {
+  try { await Promise.all([400, 500, 600, 700].map(w => document.fonts.load(w + ' 30px "IBM Plex Sans Arabic"', 'وصل 12'))); } catch {}
+  const s = slipData(ids), W = 1080, H = 1528, K = 1.5, M = 60, R = W - M, PW = 430, PH = 258, ROW = 274, INK = '#16241f', SOFT = '#5f6e68', DEEP = '#10453a', F = '"IBM Plex Sans Arabic","SF Arabic",Tahoma,sans-serif';
+  const sums = s.paid ? [['المجموع', s.total], ...s.pays.map(([d, a]) => ['المؤدى يوم ' + dmy(d), a])] : [], END = 20 + sums.length * 52 + 118, LOW = H - 56;
+  const meta = [[info.to && 'إلى: ' + info.to, info.me && 'من: ' + info.me], [dmy(today()), !s.multi && s.due.length && 'موعد الأداء: ' + s.due.map(d => DAYS[toDate(d).getDay()] + ' ' + dmy(d)).join('، ')]].map(l => l.filter(Boolean)).filter(l => l.length);
+  const pages = []; let x, y;
+  const T = (t, X, Y, size, w = 400, col = INK, al = 'right', max) => { x.font = `${w} ${size}px ${F}`; x.fillStyle = col; x.textAlign = al; x.fillText(t, X, Y, max); };
+  const page = () => {
+    const c = canvas(W * K, H * K), B = pages.length ? 74 : 150; pages.push(c); x = c.getContext('2d'); x.scale(K, K); x.direction = 'rtl'; x.textBaseline = 'middle'; x.imageSmoothingQuality = 'high';
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#a9e3d1'; x.fillRect(0, 0, W, B);
+    if (pages.length > 1) T('وصل كوموندات أوريفلام · ' + dmy(today()), R, 38, 26, 600, DEEP);
+    else { T('وصل كوموندات أوريفلام', R, 72, 44, 700, DEEP, 'right', 640); T(s.state, M, 74, 28, 600, DEEP, 'left', 300); }
+    y = B + 12;
+    if (pages.length === 1) for (const l of meta) { T(l.join('   ·   '), R, y + 22, 26, 400, SOFT, 'right', W - 2 * M); y += 42; }
+    y += 8;
+  };
+  page();
+  for (const [i, o] of s.l.entries()) {
+    say(`كنجيب التصاور ${i + 1} من ${s.l.length}…`);
+    const im = await slipShot(o); if (!alive()) return null;
+    if (y + ROW > LOW) page();
+    const X = R - PW, L = X - 36, mid = y + PH / 2;
+    if (im) x.drawImage(im, X, y, PW, PH); else { x.fillStyle = '#f3f6f4'; x.fillRect(X, y, PW, PH); T(o.photo ? 'التصويرة ما تحملاتش' : 'بلا تصويرة', X + PW / 2, mid, 26, 400, SOFT, 'center'); }
+    x.strokeStyle = '#cfdad4'; x.lineWidth = 2; x.strokeRect(X, y, PW, PH);
+    const paid = got(o), sub = [paid ? (left(o) > 0 ? `المؤدى ${money(paid)}، الباقي ${money(left(o))}` : 'خالصة') : '', s.multi && left(o) > 0 ? `موعدها ${DAYS[toDate(o.dueOn).getDay()]} ${dm(o.dueOn)}` : ''].filter(Boolean);
+    T(i + 1 + '.', L, mid - 72, 26, 500, SOFT); T('\u2066' + o.code + '\u2069', L, mid - 26, 42, 600, INK, 'right', L - M); T(money(o.price) + ' درهم', L, mid + 34, 42, 700, DEEP, 'right', L - M);
+    sub.forEach((v, k) => T(v, L, mid + 82 + k * 34, 25, 400, SOFT, 'right', L - M));
+    y += ROW;
+  }
+  if (y + END > LOW) page();
+  y += 20;
+  for (const [a, b] of sums) { T(a, R, y + 26, 28, 400, SOFT); T(money(b), M, y + 26, 30, 400, INK, 'left'); y += 52; }
+  x.fillStyle = '#e2f5ee'; x.fillRect(M, y, W - 2 * M, 108);
+  T(s.paid ? 'الباقي' : `المجموع (${cmd(s.l.length)})`, R - 24, y + 55, 32, 600, DEEP); T(money(s.rest) + ' درهم', M + 24, y + 53, 48, 700, DEEP, 'left');
+  if (pages.length > 1) pages.forEach((c, i) => { x = c.getContext('2d'); T(`\u2066${i + 1} / ${pages.length}\u2069`, W / 2, H - 28, 24, 400, SOFT, 'center'); });
+  return pages;
+}
+let slipIds = [], slipFiles = [], slipN = 0, slipPics = false;
+async function slip(ids, pics = false) {
+  slipIds = ids; slipFiles = []; slipPics = pics; const me = ++slipN, alive = () => me === slipN && !!document.querySelector('.slip');
+  modal(`<h2>الوصل ديال السيد</h2><div class="chips" style="grid-template-columns:1fr 1fr">${[['', 'بلا تصاور'], ['1', 'بالتصاور']].map(([v, l]) => `<button type="button" data-a="slipPic" data-v="${v}" aria-pressed="${!!v === pics}">${l}</button>`).join('')}</div><div class="slip"><p>كنوجد الوصل…</p></div>
+  <button type="button" class="btn go" id="slipB" data-a="slipSend" disabled>صيفط ولا طبع</button>
   <div class="btns" style="justify-content:space-between"><button type="button" class="link" data-a="slipText">صيفطو كتابة</button><button type="button" class="link" data-a="slipInfo">بدل السميات</button><button type="button" class="link" data-a="close">سد</button></div>`, () => {});
-  const c = await slipImage(ids); if (me !== slipN || !document.querySelector('.slip')) return;
-  const im = new Image(); im.alt = message(ids); im.src = c.toDataURL('image/png'); document.querySelector('.slip').replaceChildren(im);
-  c.toBlob(b => { if (me === slipN && b) { slipFile = new File([b], 'wasl-' + today() + '.png', { type: 'image/png' }); const e = $('slipB'); if (e) e.disabled = false; } }, 'image/png');
+  const say = v => { const p = document.querySelector('.slip p'); if (p) p.textContent = v; };
+  try {
+    const l = pics ? await slipPages(ids, alive, say) : [await slipImage(ids)]; if (!l || !alive()) return;
+    const type = pics ? 'image/jpeg' : 'image/png', files = [], ims = [];
+    for (const [i, c] of l.entries()) {
+      const b = await new Promise(ok => c.toBlob(ok, type, .88)); if (!b) throw 0;
+      const im = new Image(); im.alt = i ? `الوصل، الصفحة ${i + 1}` : message(ids); im.src = c.toDataURL(type, .88); ims.push(im); c.width = c.height = 0;
+      files.push(new File([b], 'wasl-' + today() + (l.length > 1 ? '-' + (i + 1) : '') + (pics ? '.jpg' : '.png'), { type }));
+    }
+    if (!alive()) return;
+    document.querySelector('.slip').replaceChildren(...ims); slipFiles = files; $('slipB').disabled = false;
+  } catch { if (alive()) say('ما قدرتش نوجد الوصل. سد وعاود.'); }
 }
 async function slipSend() {
-  if (!slipFile) return;
-  if (navigator.canShare?.({ files: [slipFile] })) { try { await navigator.share({ files: [slipFile] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  if (!slipFiles.length) return;
+  if (navigator.canShare?.({ files: slipFiles })) { try { await navigator.share({ files: slipFiles }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   toast('برك مطول على التصويرة، نسخها ولا سجلها، وصيفطها.');
 }
 const waPhone = () => { const d = info.phone.replace(/\D/g, '').replace(/^00/, ''); return /^0\d{9}$/.test(d) ? '212' + d.slice(1) : d; };
 function slipInfo() {
   modal(`<h2>المعلومات ديال الوصل</h2><label>السمية اللي غتبان من جهتك<input id="iM" dir="auto" value="${esc(info.me)}" autocomplete="off"></label><label>سمية السيد<input id="iT" dir="auto" value="${esc(info.to)}" autocomplete="off"></label><label>واتساب ديالو<input id="iP" class="ltr" type="tel" value="${esc(info.phone)}" placeholder="06…" autocomplete="off"></label><p class="err" id="iE"></p><div class="btns"><button class="btn go">سجل</button><button type="button" class="btn" data-a="slipBack">رجع</button></div>`, () => {
     const phone = $('iP').value.trim(); if (phone && !/^\+?[\d\s.-]{9,18}$/.test(phone)) return $('iE').textContent = 'النمرة ماشي صحيحة.';
-    info = { me: $('iM').value.trim(), to: $('iT').value.trim(), phone }; store('cod.info', info); if (slipIds.length) slip(slipIds); else { closeModal(); toast('تسجلات المعلومات'); }
+    info = { me: $('iM').value.trim(), to: $('iT').value.trim(), phone }; store('cod.info', info); if (slipIds.length) slip(slipIds, slipPics); else { closeModal(); toast('تسجلات المعلومات'); }
   });
 }
 
@@ -889,7 +943,7 @@ function saveAll() {
   const bad = drafts.filter(d => !d.code || !(num(d.price) > 0) || known(d.code) || drafts.some(x => x !== d && x.code === d.code));
   if (bad.length) { $('saveErr').textContent = cmd(bad.length) + ' خاصها تصلح: برك عليها فاللائحة.'; return; }
   const l = drafts.map(d => ({ id: d.id, code: d.code, name: d.name.trim(), price: num(d.price), scannedOn: today(), dueOn, status: 'pending', paidOn: '', pays: '', note: d.memo || '', liv: '' }));
-  drafts = []; dups = []; $('rejects').innerHTML = ''; $('prog').hidden = true; saveDrafts(); $('addS').hidden = true; tab = 'home'; folds.set(dueOn, true); const d = dueOn;
+  drafts = []; dups = []; $('rejects').innerHTML = ''; $('prog').hidden = true; saveDrafts(); $('addS').hidden = true; tab = 'home'; const d = dueOn;
   put(l); scrollTo(0, 0); slip(idsOf(d));
 }
 /* تصويرة ما واضحاش: ما كتقبلش وما كتدخلش فالحساب */
@@ -1073,7 +1127,7 @@ const A = {
   ckCopy: async () => { try { await navigator.clipboard.writeText(checks.map(c => c.code).filter(c => verdict(c).k === 'paid').join('\n')); toast('تنسخو الكودات الخالصين'); } catch { toast('ما قدرتش ننسخ'); } },
   ckClear: () => { checks = []; $('ckM').textContent = ''; render(); },
   edit: b => edit(b.dataset.id), move: b => move(b.dataset.v),
-  slipAll: () => slip(pending().sort((a, b) => a.dueOn < b.dueOn ? -1 : a.dueOn > b.dueOn ? 1 : 0).map(o => o.id)), slip: b => slip(idsOf(b.dataset.v)), slipPaid: b => slip([...new Set(orders.filter(o => paysOf(o).some(p => p.d === b.dataset.v)).map(o => o.id))]), slipSend, slipInfo, slipBack: () => slipIds.length ? slip(slipIds) : settings(),
+  slipAll: () => slip(pending().sort((a, b) => a.dueOn < b.dueOn ? -1 : a.dueOn > b.dueOn ? 1 : 0).map(o => o.id)), slip: b => slip(idsOf(b.dataset.v)), slipPaid: b => slip([...new Set(orders.filter(o => paysOf(o).some(p => p.d === b.dataset.v)).map(o => o.id))]), slipSend, slipInfo, slipPic: b => slip(slipIds, !!b.dataset.v), slipBack: () => slipIds.length ? slip(slipIds, slipPics) : settings(),
   slipText: () => waOpen(message(slipIds)),
   del: b => { const o = orders.find(x => x.id === b.dataset.id); closeModal(); if (o) change([o], { status: 'deleted' }, 'تمسحات'); }
 };
@@ -1099,6 +1153,7 @@ document.addEventListener('input', e => { if (e.target.id === 'q') { query = e.t
 let shown = today();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (!$('cam').hidden) camClose(); if (!asking) hiddenAt = Date.now(); return; }
+  if (hiddenAt && Date.now() - hiddenAt > 60000 && folds.size) { folds.clear(); render(); }
   if (lock && hiddenAt && !asking && Date.now() - hiddenAt > 60000) { showLock(); unlock(true); }
   if (shown !== today()) { shown = today(); render(); }
   sync();
